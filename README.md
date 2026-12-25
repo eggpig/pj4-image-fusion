@@ -1,48 +1,45 @@
 # 图像分类中的特征融合
 
-在 Food-101 六类和 Imagenette 320 上，比较两种做法。T1–T7 研究颜色与局部结构在分类前合并，还是在分类后合并名次。D1–D5 比较同一条 ResNet-18 中的末层、跨层平均、注意力、乘积和双路径。
+在 Food-101 六类和 Imagenette 320 上，先比较颜色与局部结构的早期、后期融合，再检验 ResNet-18 跨层融合能否进一步减少错误。所有实验沿用 [PJ3 的划分](splits)。
 
-![两套测试集上的准确率与宏 F1，各组列内最高值加粗](figures/results.svg)
+| 测试准确率 | Food-101 六类 | Imagenette |
+|---|---:|---:|
+| 五块特征早期融合 T4 | 72.13% | 79.06% |
+| 三路名次融合 T7 | 72.13% | 79.31% |
+| 改进的双路径网络 D5，种子 42 | 83.47% | 89.43% |
+| 按种子 42 训练的新网络参与融合 Course | 84.27% | 89.94% |
+| 三次训练的分数均值与原网络融合 DeepAvg | **84.93%** | **90.78%** |
+| 在上述深度分支中加入传统特征 CourseAvg | 84.80% | 90.75% |
 
-Food 六类的五块早期融合和名次融合并列最高（72.13%），Imagenette 的跨层乘积最高（83.44%）。表中加粗各组测试最高值。选模依次比较验证准确率、宏 F1，仍同分取编号靠前者。
+以上实验只使用课程图像。每套数据独立训练三对末层与双路径网络，六次对照中双路径全部领先。另用冻结的 DINOv2 和 SigLIP 2 做迁移对照，融合后分别为 99.47% 和 99.87%。
 
-[实验分析](docs/results.md) · [方法与公式](docs/methods.md) · [逐图改判](results/summary/paired_changes.csv) · [逐类变化](figures/fig3.svg) · [PJ2 和 PJ3](legacy/README.md)
+[提升与解释](docs/extension.md) · [早期、后期和跨层融合](docs/methods.md) · [基础实验分析](docs/results.md) · [全部扩展指标](extension/analysis/summary.csv) · [PJ2 和 PJ3](legacy/README.md)
 
-## 复算已有结果
+![八路分类器如何得到预测，以及每路怎样改变第一名和第二名的分差](docs/fusion.svg)
 
-下载 [PJ4-6-2-Code.zip](https://github.com/eggpig/pj4-image-fusion/releases/download/v1.0/PJ4-6-2-Code.zip) 后解压，进入 `PJ4/`。完整包附带特征、词典和权重。Git 仓库保留源码、划分、逐图预测和汇总表。
+## 复算结果
+
+下载 [完整代码、特征和权重](https://github.com/eggpig/pj4-image-fusion/releases/download/v2.0/PJ4-6-2-Code-v2.zip)，解压后进入 `PJ4/`。Git 仓库可直接查看代码、图表和逐图结果。
 
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python verify_results.py
+python verify_extension.py
 ```
 
-验证程序在 CPU 上用保存的特征和分类器复算 24 组结果，核对逐图分数、类别、混淆矩阵和汇总表。单独复算两组并保留输出可用以下命令。
-
-```bash
-python run_cached.py --dataset food101 --ids T7 D5 --out replay
-```
+第一条验证命令检查归档和 24 组基础实验。第二条用缓存特征复算新分类头、融合、逐图预测和配对比较。无需下载原图或预训练模型。
 
 ## 从原图训练
 
-把 `DATA` 设为两套图像的上级目录。程序沿用 [PJ3 的划分清单](splits)，只读取清单中的文件。
-
-```text
-data/
-├── food-101/images/<类别>/*.jpg
-└── imagenette2-320/{train,val}/<类别>/*.JPEG
-```
-
-[Food-101](https://s3.amazonaws.com/fast-ai-imageclas/food-101.tgz) 也可用课程目录 `food-101-coursework-6classes/images/`。[Imagenette](https://s3.amazonaws.com/fast-ai-imageclas/imagenette2-320.tgz) 的 `val/` 是测试集。
+在 CUDA 服务器上运行。把 `DATA` 设为包含 [food-101](https://s3.amazonaws.com/fast-ai-imageclas/food-101.tgz) 和 [imagenette2-320](https://s3.amazonaws.com/fast-ai-imageclas/imagenette2-320.tgz) 的目录。Food 也支持课程版 `food-101-coursework-6classes/images/`。Imagenette 的 `val/` 是测试集。
 
 ```bash
 DATA=/path/to/data
-python run_full.py --data "$DATA" --device cuda --out runs/all
-python run_full.py --data "$DATA" --dataset imagenette --ids D5 --device cuda --out runs/d5
+python run_full.py --data "$DATA" --device cuda --out runs/base
+python -m src.refine --data "$DATA" --out runs/new
+python run_extension.py --base runs/base --out runs/new --encoders
 ```
 
-每条命令写入新目录。完整运行会生成 `features/`、`encoders/`、`models/`、`results/` 和 `figures/`。完整包可另用 `python verify_results.py --data "$DATA"` 在训练设备上抽查原图到特征的计算。
-
-实测环境为 Python 3.11、PyTorch 2.7.1、CUDA 12.8 和 RTX 4090。两套数据的传统方法共计约 8 分钟，10 个深度模型的训练时间相加约 24 分钟。每次完整运行预留 2 GB 输出空间，原图和 Python 环境另计。[逐模型耗时](results/summary/training.csv)
+输出写入新目录。最后一条命令的空 `--encoders` 只运行课程数据实验。[预训练对照、作图与离线案例页](docs/extension.md#复现实验)

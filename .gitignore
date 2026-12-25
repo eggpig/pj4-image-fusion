@@ -12,3 +12,7 @@ __pycache__/
 /figures/fig4*
 /replay/
 /runs/
+
+/extension/attribution/**/private/
+/extension/models/
+/extension/transfer/

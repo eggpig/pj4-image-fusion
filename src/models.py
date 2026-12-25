@@ -73,7 +73,7 @@ class Classifier(nn.Module):
     def forward(self, images, extras=None):
         mid = self.body(images)
         low = self.deep(self.layer4(mid))
-        y = F.interpolate(low, size=(8, 8), mode='bilinear', align_corners=False)
+        y = F.interpolate(low, size=mid.shape[-2:], mode='bilinear', align_corners=False)
         x = self.middle(mid) if self.method != 'D1' else None
         h = normalize(self.fuse(x, y, extras))
         if extras is not None:

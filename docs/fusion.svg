@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="610" viewBox="0 0 1180 610"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Course 模型如何融合课程数据训练的八路分类分数</title>
+  <desc id="desc">四个 SVM 的训练集折外分数和间隔用于学习 T8。T8、五个原始网络与两个采用细网格的网络共八路，使用验证集拟合非负权重。每张图预测第一名与第二名的总分差等于八路贡献之和。下方展示两种网格共用的 D5 双路径。</desc>
+  <rect width="1180" height="610" fill="white"/>
+  <g font-family="Arial, Helvetica, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif"
+     text-anchor="middle" font-size="23" fill="#111">
+    <g font-size="26">
+      <text x="362" y="36">8 路分类器　仅用课程图像，无预训练</text>
+      <text x="972" y="36">Course　非负加权融合</text>
+    </g>
+
+    <g id="traditional">
+      <rect x="16" y="54" width="692" height="100" fill="#fdf3eb"/>
+      <rect x="36" y="73" width="178" height="62" fill="white" stroke="#111" stroke-width="1.5"/>
+      <text x="125" y="98">T1–T4</text>
+      <text x="125" y="125" font-size="21">四个 SVM</text>
+      <text x="386" y="97">训练集三折折外预测</text>
+      <text x="386" y="128" font-size="21">用得分和间隔学习权重</text>
+      <rect x="558" y="73" width="130" height="62" fill="#fbe3d3" stroke="#111" stroke-width="1.5"/>
+      <text x="623" y="98">T8</text>
+      <text x="623" y="125" font-size="21">传统融合</text>
+      <path d="M512 104H558" stroke="#111" stroke-width="1.6"/>
+      <path d="M214 104H260" stroke="#111" stroke-width="1.6"/>
+    </g>
+
+    <g id="resnet">
+      <rect x="16" y="170" width="692" height="100" fill="#eef6fd"/>
+      <text x="362" y="207">原始 ResNet-18　中层网格 8 × 8</text>
+      <text x="362" y="246" font-size="22">D1 末层　 D2 平均　 D3 注意力　 D4 乘积　 D5 双路径</text>
+      <rect x="16" y="286" width="692" height="100" fill="#eef6fd"/>
+      <text x="362" y="323">去掉首层最大池化　中层网格变为 16 × 16</text>
+      <text x="362" y="362" font-size="22">D1_s42 末层　　　 D5_s42 双路径</text>
+    </g>
+
+    <g id="scores">
+      <rect x="780" y="54" width="384" height="332" fill="#f4f2fc"/>
+      <rect x="807" y="75" width="330" height="77" fill="white" stroke="#111" stroke-width="1.5"/>
+      <text x="972" y="106">在验证集上校准</text>
+      <text x="972" y="137" font-size="22">每路拟合一个权重 wᵢ ≥ 0</text>
+      <rect x="807" y="181" width="330" height="78" fill="#e5e1f7" stroke="#111" stroke-width="1.5"/>
+      <text x="972" y="213">各路得分 sᵢ(c) 逐类加权求和</text>
+      <text x="972" y="245" font-size="25">S(c) = Σᵢ wᵢ sᵢ(c)</text>
+      <rect x="807" y="288" width="330" height="77" fill="white" stroke="#111" stroke-width="1.5"/>
+      <text x="972" y="319">预测总分最高的类别</text>
+      <text x="972" y="350" font-size="22">第一名 a　第二名 b</text>
+      <g stroke="#111" fill="none" stroke-width="1.6">
+        <path d="M708 104H744V336H708"/>
+        <path d="M708 220H807"/>
+        <path d="M972 152V181"/>
+        <path d="M972 259V288"/>
+        <path d="M972 365V416"/>
+      </g>
+      <circle cx="744" cy="220" r="4" fill="#111"/>
+    </g>
+
+    <g id="two-paths">
+      <rect x="16" y="416" width="692" height="178" fill="#f5f8fb"/>
+      <text x="362" y="450">两种网格中的 D5 都在同一位置融合两层特征</text>
+      <text x="101" y="512" font-size="22">对齐中层 X</text>
+      <text x="101" y="543" font-size="22">与深层 Y</text>
+      <rect x="207" y="473" width="193" height="46" fill="#ddebfa" stroke="#111" stroke-width="1.5"/>
+      <rect x="207" y="534" width="193" height="46" fill="#fbe3d3" stroke="#111" stroke-width="1.5"/>
+      <text x="303" y="504" font-size="22">平均  (X + Y) / 2</text>
+      <text x="303" y="565" font-size="22">乘积  X ⊙ Y</text>
+      <g stroke="#111" stroke-width="1.6" fill="none">
+        <path d="M161 526H182V496H207"/>
+        <path d="M182 526V557H207"/>
+        <path d="M400 496H439"/>
+        <path d="M400 557H439"/>
+      </g>
+      <rect x="439" y="473" width="249" height="107" fill="white" stroke="#111" stroke-width="1.5"/>
+      <g font-size="21">
+        <text x="563" y="502">两路分别全局平均池化</text>
+        <text x="563" y="533">各自 L₂ 归一化后相加</text>
+        <text x="563" y="564">再次归一化并分类</text>
+      </g>
+    </g>
+
+    <g id="margin">
+      <rect x="780" y="416" width="384" height="178" fill="#f4f2fc"/>
+      <text x="972" y="450">每张图的领先分差可逐路拆解</text>
+      <text x="972" y="495" font-size="25">Δᵢ = wᵢ [sᵢ(a) − sᵢ(b)]</text>
+      <text x="972" y="534" font-size="25">S(a) − S(b) = Σᵢ Δᵢ</text>
+      <text x="972" y="574" font-size="21"><tspan fill="#145ab0">正值支持 a</tspan>　　 <tspan fill="#b84b16">负值支持 b</tspan></text>
+    </g>
+  </g>
+  <path fill="#111" d="M260 104l-10 5v-10Z M558 104l-10 5v-10Z M807 220l-10 5v-10Z M207 496l-10 5v-10Z M439 496l-10 5v-10Z M207 557l-10 5v-10Z M439 557l-10 5v-10Z M972 181l-5 -10h10Z M972 288l-5 -10h10Z M972 416l-5 -10h10Z"/>
+</svg>

@@ -1,0 +1,3 @@
+﻿dataset,train,val,test,train_test_files,val_test_files,train_test_pixels,val_test_pixels,dhash_le4
+food101,4050,450,1500,0,0,1,0,1
+imagenette,8522,947,3925,0,0,0,0,15

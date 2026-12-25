@@ -1,0 +1,16 @@
+{
+  "val": {
+    "correct": 351,
+    "total": 450,
+    "accuracy": 0.78,
+    "macro_f1": 0.7802946511316718,
+    "ties": 0
+  },
+  "test": {
+    "correct": 1215,
+    "total": 1500,
+    "accuracy": 0.81,
+    "macro_f1": 0.8102061209897151,
+    "ties": 0
+  }
+}

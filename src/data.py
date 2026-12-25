@@ -12,6 +12,7 @@ NAMES = {"food101": ["Sushi", "Tacos", "Takoyaki", "Tiramisu", "Tuna tartare", "
                         "French horn", "Garbage truck", "Gas pump", "Golf ball", "Parachute"]}
 T = "T1 T2 T3 T4 T5 T6 T7".split()
 D = "D1 D2 D3 D4 D5".split()
+REFINE_SEEDS = [42, 7, 2026]
 
 
 class Dataset:
