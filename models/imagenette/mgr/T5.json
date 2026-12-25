@@ -1,0 +1,29 @@
+{
+  "branches": [
+    "T1",
+    "T2"
+  ],
+  "subsets": [
+    [
+      "T1"
+    ],
+    [
+      "T2"
+    ],
+    [
+      "T1",
+      "T2"
+    ]
+  ],
+  "weights": [
+    0.20342515730189129,
+    0.2355887229701002,
+    0.24577161607119002
+  ],
+  "n_records": 85220,
+  "cross_entropy": 0.20882781843002288,
+  "iterations": 17,
+  "convergence": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+  "ranks": "average",
+  "tie_break": "first in class order"
+}

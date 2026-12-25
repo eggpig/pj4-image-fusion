@@ -1,0 +1,50 @@
+{
+  "branches": [
+    "T1",
+    "T2",
+    "T4"
+  ],
+  "subsets": [
+    [
+      "T1"
+    ],
+    [
+      "T2"
+    ],
+    [
+      "T4"
+    ],
+    [
+      "T1",
+      "T2"
+    ],
+    [
+      "T1",
+      "T4"
+    ],
+    [
+      "T2",
+      "T4"
+    ],
+    [
+      "T1",
+      "T2",
+      "T4"
+    ]
+  ],
+  "weights": [
+    0.0,
+    0.0,
+    0.5536420106681175,
+    0.023464035879766646,
+    0.014151065790703906,
+    0.0872198899956095,
+    0.0
+  ],
+  "n_records": 24300,
+  "cross_entropy": 0.33788270090569406,
+  "iterations": 28,
+  "convergence": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+  "ranks": "average",
+  "tie_break": "first in class order"
+}

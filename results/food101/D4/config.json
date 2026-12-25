@@ -1,0 +1,47 @@
+{
+  "dataset": "food101",
+  "method": "D4",
+  "classes": [
+    "sushi",
+    "tacos",
+    "takoyaki",
+    "tiramisu",
+    "tuna_tartare",
+    "waffles"
+  ],
+  "seed": 42,
+  "backbone": "resnet18",
+  "pretrained": false,
+  "image_size": 128,
+  "mean": [
+    0.5420108437538147,
+    0.4401460886001587,
+    0.34850066900253296
+  ],
+  "std": [
+    0.270663321018219,
+    0.27460145950317383,
+    0.27604711055755615
+  ],
+  "padding": 8,
+  "horizontal_flip": 0.5,
+  "batch_size": 32,
+  "epochs": 24,
+  "optimizer": "AdamW",
+  "weight_decay": 0.0001,
+  "cosine_lr": [
+    0.0015,
+    0.0003
+  ],
+  "parameters": 11276102,
+  "device": "cuda",
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "torch_version": "2.7.1+cu128",
+  "cuda_version": "12.8",
+  "bf16_amp": true,
+  "best_epoch": 21,
+  "val_accuracy": 0.6622222222222223,
+  "val_loss": 0.9795134663581848,
+  "train_seconds": 95.22771073225886,
+  "inference_ms_per_image": 0.10347201426823933
+}

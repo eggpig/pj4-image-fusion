@@ -1,0 +1,17 @@
+﻿dataset,label,train,val,test
+food101,sushi,675,75,250
+food101,tacos,675,75,250
+food101,takoyaki,675,75,250
+food101,tiramisu,675,75,250
+food101,tuna_tartare,675,75,250
+food101,waffles,675,75,250
+imagenette,n01440764,867,96,387
+imagenette,n02102040,859,96,395
+imagenette,n02979186,894,99,357
+imagenette,n03000684,772,86,386
+imagenette,n03028079,847,94,409
+imagenette,n03394916,860,96,394
+imagenette,n03417042,865,96,389
+imagenette,n03425413,838,93,419
+imagenette,n03445777,856,95,399
+imagenette,n03888257,864,96,390

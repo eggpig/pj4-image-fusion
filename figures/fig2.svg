@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 650" width="1120" height="650" role="img" aria-labelledby="title desc">
+  <title id="title">同一条 ResNet-18 的跨层融合</title>
+  <desc id="desc">对齐 layer3 和 layer4 后，D5 的平均与乘积路径分别池化并归一化，向量相加后再归一化并分类。D3 学习局部与全局门控。</desc>
+  <defs>
+    <marker id="end" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L11 4.5 L0 9 Z" fill="#000"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="650" fill="#fff"/>
+  <g stroke-linejoin="round" font-family="Arial, Helvetica, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="24" fill="#000" text-anchor="middle">
+  <g id="backbone">
+    <rect x="10" y="10" width="405" height="352" fill="#f1f7fd"/>
+    <rect x="425" y="10" width="685" height="352" fill="#f4f2fc"/>
+    <text x="212" y="46" font-size="26">ResNet-18　输入 128 × 128</text>
+    <text x="767" y="46" font-size="26">D5　平均与乘积双路径融合</text>
+    <text x="566" y="89" font-size="23">逐位置运算</text>
+    <text x="765" y="89" font-size="23">池化、归一化</text>
+    <text x="1001" y="150" font-size="23">相加、归一化</text>
+    <rect x="29" y="102.5" width="156" height="79" fill="#d7eafc" stroke="#000" stroke-width="1.55"/>
+    <text x="107.0" y="134.5">layer3</text>
+    <text x="107.0" y="165.5">256 × 8 × 8</text>
+    <path d="M185 142 L213 142" fill="none" stroke="#000" stroke-width="1.75" marker-end="url(#end)"/>
+    <rect x="216" y="102.5" width="174" height="79" fill="#fff" stroke="#000" stroke-width="1.55"/>
+    <text x="303.0" y="134.5" font-size="22">1×1 卷积</text>
+    <text x="303.0" y="163.5" font-size="22">批归一化 BN</text>
+    <path d="M390 142 H416" fill="none" stroke="#000" stroke-width="1.75"/>
+    <rect x="29" y="227.5" width="156" height="79" fill="#d7eafc" stroke="#000" stroke-width="1.55"/>
+    <text x="107.0" y="259.5">layer4</text>
+    <text x="107.0" y="290.5">512 × 4 × 4</text>
+    <path d="M185 267 L213 267" fill="none" stroke="#000" stroke-width="1.75" marker-end="url(#end)"/>
+    <rect x="216" y="227.5" width="174" height="79" fill="#fff" stroke="#000" stroke-width="1.55"/>
+    <text x="303.0" y="259.5" font-size="22">1×1 卷积、BN</text>
+    <text x="303.0" y="288.5" font-size="22">双线性上采样 ×2</text>
+    <path d="M390 267 H416" fill="none" stroke="#000" stroke-width="1.75"/>
+    <path d="M107 182 L107 224" fill="none" stroke="#000" stroke-width="1.75" marker-end="url(#end)"/>
+    <text x="201" y="339">X、Y 均为 128 × 8 × 8</text>
+    <text x="303" y="89">中层 X</text>
+    <text x="303" y="222">深层 Y</text>
+    <path d="M416 142 V267" fill="none" stroke="#000" stroke-width="1.75"/>
+    <path d="M416 204 H451 M451 142 V267" fill="none" stroke="#000" stroke-width="1.75"/>
+    <circle cx="451" cy="204" r="4" fill="#000"/>
+    <circle cx="416" cy="204" r="4" fill="#000"/>
+    <path d="M451 142 L477 142" fill="none" stroke="#000" stroke-width="1.75" marker-end="url(#end)"/>
+    <rect x="480" y="104.5" width="172" height="75" fill="#d7eafc" stroke="#000" stroke-width="1.55"/>
+    <text x="566.0" y="150">A = (X + Y) / 2</text>
+    <path d="M652 142 L686 142" fill="none" stroke="#000" stroke-width="1.75" marker-end="url(#end)"/>
+    <rect x="689" y="104.5" width="151" height="75" fill="#d7eafc" stroke="#000" stroke-width="1.55"/>
+    <text x="764.5" y="150">a = N(P(A))</text>
+    <path d="M840 142 H878 V205" fill="none" stroke="#000" stroke-width="1.75"/>
+    <path d="M451 267 L477 267" fill="none" stroke="#000" stroke-width="1.75" marker-end="url(#end)"/>
+    <rect x="480" y="229.5" width="172" height="75" fill="#fce4d8" stroke="#000" stroke-width="1.55"/>
+    <text x="566.0" y="275">B = X ⊙ Y</text>
+    <path d="M652 267 L686 267" fill="none" stroke="#000" stroke-width="1.75" marker-end="url(#end)"/>
+    <rect x="689" y="229.5" width="151" height="75" fill="#fce4d8" stroke="#000" stroke-width="1.55"/>
+    <text x="764.5" y="275">b = N(P(B))</text>
+    <path d="M840 267 H878 V205" fill="none" stroke="#000" stroke-width="1.75"/>
+    <circle cx="878" cy="205" r="4" fill="#000"/>
+    <path d="M878 205 L907 205" fill="none" stroke="#000" stroke-width="1.75" marker-end="url(#end)"/>
+    <rect x="910" y="164.0" width="182" height="82" fill="#e5e2f7" stroke="#000" stroke-width="1.55"/>
+    <text x="1001.0" y="197.5">h = N(a + b)</text>
+    <text x="1001.0" y="228.5">128 维</text>
+    <path d="M1001 246 L1001 292" fill="none" stroke="#000" stroke-width="1.75" marker-end="url(#end)"/>
+    <rect x="920" y="295.0" width="162" height="50" fill="#fff" stroke="#000" stroke-width="1.55"/>
+    <text x="1001.0" y="328">线性分类</text>
+    <text x="662" y="339">a、b 各 128 维</text>
+  </g>
+  <g id="gate">
+    <rect x="10" y="372" width="1100" height="162" fill="#fef5ee"/>
+    <text x="97" y="439" font-size="26">D3　AFF</text>
+    <text x="97" y="482">注意力门控</text>
+    <rect x="189" y="420.0" width="96" height="62" fill="#fff" stroke="#000" stroke-width="1.55"/>
+    <text x="237.0" y="459">X + Y</text>
+    <path d="M285 451 H312 M312 412 V490" fill="none" stroke="#000" stroke-width="1.75"/>
+    <path d="M312 412 L346 412" fill="none" stroke="#000" stroke-width="1.75" marker-end="url(#end)"/>
+    <rect x="349" y="384.5" width="175" height="55" fill="#fce4d8" stroke="#000" stroke-width="1.55"/>
+    <text x="436.5" y="420">局部 8 × 8</text>
+    <path d="M524 412 H556 V451" fill="none" stroke="#000" stroke-width="1.75"/>
+    <path d="M312 490 L346 490" fill="none" stroke="#000" stroke-width="1.75" marker-end="url(#end)"/>
+    <rect x="349" y="462.5" width="175" height="55" fill="#fce4d8" stroke="#000" stroke-width="1.55"/>
+    <text x="436.5" y="498">全局 1 × 1</text>
+    <path d="M524 490 H556 V451" fill="none" stroke="#000" stroke-width="1.75"/>
+    <path d="M556 451 L591 451" fill="none" stroke="#000" stroke-width="1.75" marker-end="url(#end)"/>
+    <rect x="594" y="408.0" width="173" height="86" fill="#fff" stroke="#000" stroke-width="1.55"/>
+    <text x="680.5" y="443.5">相加后取</text>
+    <text x="680.5" y="474.5">Sigmoid</text>
+    <path d="M767 451 L821 451" fill="none" stroke="#000" stroke-width="1.75" marker-end="url(#end)"/>
+    <text x="794" y="439">M</text>
+    <rect x="824" y="416.0" width="263" height="70" fill="#fce4d8" stroke="#000" stroke-width="1.55"/>
+    <text x="955.5" y="459">M ⊙ X + (1−M) ⊙ Y</text>
+  </g>
+  <g id="notes">
+    <text x="560" y="578">P 为全局平均池化，N 为 L₂ 归一化，⊙ 表示同一位置、同一通道相乘。</text>
+    <text x="560" y="625">D1 仅用深层 Y　　　　D2 仅用平均路径 a　　　　D4 仅用乘积路径 b</text>
+  </g>
+  </g>
+</svg>

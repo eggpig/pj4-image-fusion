@@ -1,0 +1,51 @@
+{
+  "dataset": "imagenette",
+  "method": "D2",
+  "classes": [
+    "n01440764",
+    "n02102040",
+    "n02979186",
+    "n03000684",
+    "n03028079",
+    "n03394916",
+    "n03417042",
+    "n03425413",
+    "n03445777",
+    "n03888257"
+  ],
+  "seed": 42,
+  "backbone": "resnet18",
+  "pretrained": false,
+  "image_size": 128,
+  "mean": [
+    0.46165376901626587,
+    0.45731279253959656,
+    0.4293406307697296
+  ],
+  "std": [
+    0.27868619561195374,
+    0.2750242054462433,
+    0.2979039251804352
+  ],
+  "padding": 8,
+  "horizontal_flip": 0.5,
+  "batch_size": 32,
+  "epochs": 24,
+  "optimizer": "AdamW",
+  "weight_decay": 0.0001,
+  "cosine_lr": [
+    0.0015,
+    0.0003
+  ],
+  "parameters": 11276618,
+  "device": "cuda",
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "torch_version": "2.7.1+cu128",
+  "cuda_version": "12.8",
+  "bf16_amp": true,
+  "best_epoch": 24,
+  "val_accuracy": 0.8310454065469906,
+  "val_loss": 0.5709827542304993,
+  "train_seconds": 189.17978412471712,
+  "inference_ms_per_image": 0.08770199901426712
+}

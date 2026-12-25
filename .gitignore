@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+._*
+/data/
+/features/
+/models/*/deep/
+/models/*/traditional/*.npz
+/encoders/
+/figures/cases/
+/figures/fig4*
+/replay/
+/runs/

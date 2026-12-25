@@ -1,0 +1,5 @@
+﻿dataset,group,total,both_wrong,T4_recovered,T7_retained,T4_to_T7_broken
+food101,agree,554,99,37,37,0
+food101,disagree,946,267,88,88,0
+imagenette,agree,1720,167,55,55,0
+imagenette,disagree,2205,620,256,253,7

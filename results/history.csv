@@ -1,0 +1,25 @@
+﻿project,dataset,features,classifier,accuracy_pct,macro_f1,correct,n,table
+PJ2,food101,HSV,RBF SVM,42.13,,,1500,4.1
+PJ2,food101,HSV,KNN,29.00,,,1500,4.1
+PJ2,food101,HSV,Logistic regression,35.33,,,1500,4.1
+PJ2,food101,SIFT BoVW,RBF SVM,51.47,,,1500,4.1
+PJ2,food101,SIFT BoVW,KNN,34.00,,,1500,4.1
+PJ2,food101,SIFT BoVW,Logistic regression,46.93,,,1500,4.1
+PJ2,food101,Spatial HSV + SIFT,RBF SVM,67.27,0.6734,1009,1500,4.2
+PJ2,food101,Full fusion,RBF SVM,72.07,0.7214,1081,1500,4.2
+PJ3,food101,5-layer CNN,End-to-end,61.400000,0.610757,921,1500,
+PJ3,food101,5-layer CNN,Linear SVM,60.800000,0.607225,912,1500,
+PJ3,food101,ResNet-18,End-to-end,66.133333,0.660593,992,1500,
+PJ3,food101,ResNet-18,Linear SVM,66.333333,0.662295,995,1500,
+PJ2,imagenette,HSV,RBF SVM,45.50,,,3925,4.1
+PJ2,imagenette,HSV,KNN,34.73,,,3925,4.1
+PJ2,imagenette,HSV,Logistic regression,37.17,,,3925,4.1
+PJ2,imagenette,SIFT BoVW,RBF SVM,56.94,,,3925,4.1
+PJ2,imagenette,SIFT BoVW,KNN,37.17,,,3925,4.1
+PJ2,imagenette,SIFT BoVW,Logistic regression,43.11,,,3925,4.1
+PJ2,imagenette,Spatial HSV + SIFT,RBF SVM,73.83,0.7379,2898,3925,4.2
+PJ2,imagenette,Full fusion,RBF SVM,79.75,0.7970,3130,3925,4.2
+PJ3,imagenette,5-layer CNN,End-to-end,75.872611,0.757347,2978,3925,
+PJ3,imagenette,5-layer CNN,Linear SVM,75.082803,0.749383,2947,3925,
+PJ3,imagenette,ResNet-18,End-to-end,79.057325,0.790222,3103,3925,
+PJ3,imagenette,ResNet-18,Linear SVM,78.777070,0.786915,3092,3925,

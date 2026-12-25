@@ -1,0 +1,17 @@
+dataset,features,classifier,accuracy_pct,macro_f1,correct,n,table
+food101,HSV,RBF SVM,42.13,,,1500,4.1
+food101,HSV,KNN,29.00,,,1500,4.1
+food101,HSV,Logistic regression,35.33,,,1500,4.1
+food101,SIFT BoVW,RBF SVM,51.47,,,1500,4.1
+food101,SIFT BoVW,KNN,34.00,,,1500,4.1
+food101,SIFT BoVW,Logistic regression,46.93,,,1500,4.1
+food101,Spatial HSV + SIFT,RBF SVM,67.27,0.6734,1009,1500,4.2
+food101,Full fusion,RBF SVM,72.07,0.7214,1081,1500,4.2
+imagenette,HSV,RBF SVM,45.50,,,3925,4.1
+imagenette,HSV,KNN,34.73,,,3925,4.1
+imagenette,HSV,Logistic regression,37.17,,,3925,4.1
+imagenette,SIFT BoVW,RBF SVM,56.94,,,3925,4.1
+imagenette,SIFT BoVW,KNN,37.17,,,3925,4.1
+imagenette,SIFT BoVW,Logistic regression,43.11,,,3925,4.1
+imagenette,Spatial HSV + SIFT,RBF SVM,73.83,0.7379,2898,3925,4.2
+imagenette,Full fusion,RBF SVM,79.75,0.7970,3130,3925,4.2
