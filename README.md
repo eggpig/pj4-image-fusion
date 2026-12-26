@@ -2,7 +2,7 @@
 
 只用课程图像从头训练，Food-101 六类和 Imagenette 320 的测试准确率分别达到 **91.40%** 和 **94.78%**。沿用 [PJ3 的划分](splits)，只在验证集选轮次和推理方案。
 
-[三页实验简报](experiment/results/report.pdf) · [离线图表](experiment/results/report.html) · [方法与复现](experiment/README.md) · [v3.0 代码、权重与特征](https://github.com/eggpig/pj4-image-fusion/releases/tag/v3.0)
+[完整实验报告 PDF](report/PJ4.pdf) · [验证集消融](ablation/README.md) · [v3 选型与复现](experiment/README.md) · [代码、权重与特征](https://github.com/eggpig/pj4-image-fusion/releases/tag/v3.0)
 
 | 测试准确率 | Food-101 六类 | Imagenette |
 |---|---:|---:|
@@ -15,6 +15,14 @@
 | 逐步提高训练分辨率的 D5，三个种子等权平均 | **91.40%** | **94.78%** |
 
 相较 DeepAvg，Food 多判对 97 张（+6.47 个百分点），Imagenette 多判对 157 张（+4.00 个百分点）。Food 选用 160、192、224 三种整图尺寸，Imagenette 选用 224。两套方案都在本轮测试前[一起锁定](https://github.com/eggpig/pj4-image-fusion/commit/f08509958768f185f555570457c39cef1321794a)。这次比较沿用旧版已评估的测试集。
+
+## 提升来自哪里？
+
+在原验证集上补跑七组对照，每组使用三个种子。统一以 192 推理，Food 从固定 128 改成渐进训练，平均提高 2.22 个百分点。Imagenette 的增强策略升级提高 1.09 个百分点。EMA 的优势集中在训练前期。原测试成绩保持不变。
+
+![训练设置对验证准确率的影响](ablation/results/effects.svg)
+
+[42 次训练与复算命令](ablation/README.md) · [各组准确率和时间](ablation/results/training.csv) · [训练前固定的比较规则](ablation/PROTOCOL.md) · [报告 HTML 源文件](report/index.html)
 
 ## 复算 v3.0
 

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="369" viewBox="0 0 900 369" font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#152b46" role="img"><title>统一 192 推理时，训练策略带来的验证准确率变化（百分点）</title><rect width="100%" height="100%" fill="white"/>
+<text x="5" y="26" text-anchor="start" fill="#152b46">验证集差值（百分点）</text>
+<text x="5" y="69" text-anchor="start" fill="#152b46">固定 128 → 渐进</text>
+<text x="5" y="109" text-anchor="start" fill="#152b46">固定 160 → 渐进</text>
+<text x="5" y="149" text-anchor="start" fill="#152b46">固定 192 → 渐进</text>
+<text x="5" y="189" text-anchor="start" fill="#152b46">旧增强 → 新增强</text>
+<text x="5" y="229" text-anchor="start" fill="#152b46">即时 → EMA（各自选轮）</text>
+<text x="5" y="269" text-anchor="start" fill="#152b46">即时 → EMA（末轮）</text>
+<text x="340" y="26" text-anchor="middle" fill="#152b46">Food-101 六类</text>
+<path d="M222.00 40.00L222.00 287.00" stroke="#d5e0ed" stroke-width="1"/>
+<text x="222" y="310" text-anchor="middle" fill="#152b46">-4</text>
+<path d="M281.00 40.00L281.00 287.00" stroke="#d5e0ed" stroke-width="1"/>
+<text x="281" y="310" text-anchor="middle" fill="#152b46">-2</text>
+<path d="M340.00 40.00L340.00 287.00" stroke="#889bb3" stroke-width="1"/>
+<text x="340" y="310" text-anchor="middle" fill="#152b46">0</text>
+<path d="M399.00 40.00L399.00 287.00" stroke="#d5e0ed" stroke-width="1"/>
+<text x="399" y="310" text-anchor="middle" fill="#152b46">2</text>
+<path d="M458.00 40.00L458.00 287.00" stroke="#d5e0ed" stroke-width="1"/>
+<text x="458" y="310" text-anchor="middle" fill="#152b46">4</text>
+<path d="M353.11 63.00L458.00 63.00" stroke="#155ea6" stroke-width="2.6"/>
+<path d="M353.11 57.00L353.11 69.00" stroke="#155ea6" stroke-width="1.5"/>
+<path d="M458.00 57.00L458.00 69.00" stroke="#155ea6" stroke-width="1.5"/>
+<circle cx="405.56" cy="63" r="5" fill="#155ea6"/>
+<text x="501" y="69" text-anchor="middle" fill="#155ea6">+2.22</text>
+<path d="M335.63 103.00L416.48 103.00" stroke="#155ea6" stroke-width="2.6"/>
+<path d="M335.63 97.00L335.63 109.00" stroke="#155ea6" stroke-width="1.5"/>
+<path d="M416.48 97.00L416.48 109.00" stroke="#155ea6" stroke-width="1.5"/>
+<circle cx="374.96" cy="103" r="5" fill="#155ea6"/>
+<text x="501" y="109" text-anchor="middle" fill="#155ea6">+1.19</text>
+<path d="M307.22 143.00L396.81 143.00" stroke="#155ea6" stroke-width="2.6"/>
+<path d="M307.22 137.00L307.22 149.00" stroke="#155ea6" stroke-width="1.5"/>
+<path d="M396.81 137.00L396.81 149.00" stroke="#155ea6" stroke-width="1.5"/>
+<circle cx="353.11" cy="143" r="5" fill="#155ea6"/>
+<text x="501" y="149" text-anchor="middle" fill="#155ea6">+0.44</text>
+<path d="M309.35 183.00L390.26 183.00" stroke="#155ea6" stroke-width="2.6"/>
+<path d="M309.35 177.00L309.35 189.00" stroke="#155ea6" stroke-width="1.5"/>
+<path d="M390.26 177.00L390.26 189.00" stroke="#155ea6" stroke-width="1.5"/>
+<circle cx="348.74" cy="183" r="5" fill="#155ea6"/>
+<text x="501" y="189" text-anchor="middle" fill="#155ea6">+0.30</text>
+<path d="M311.59 223.00L357.48 223.00" stroke="#a14422" stroke-width="2.6"/>
+<path d="M311.59 217.00L311.59 229.00" stroke="#a14422" stroke-width="1.5"/>
+<path d="M357.48 217.00L357.48 229.00" stroke="#a14422" stroke-width="1.5"/>
+<circle cx="333.44" cy="223" r="5" fill="#a14422"/>
+<text x="501" y="229" text-anchor="middle" fill="#a14422">−0.22</text>
+<path d="M322.52 263.00L350.93 263.00" stroke="#a14422" stroke-width="2.6"/>
+<path d="M322.52 257.00L322.52 269.00" stroke="#a14422" stroke-width="1.5"/>
+<path d="M350.93 257.00L350.93 269.00" stroke="#a14422" stroke-width="1.5"/>
+<circle cx="337.81" cy="263" r="5" fill="#a14422"/>
+<text x="501" y="269" text-anchor="middle" fill="#a14422">−0.07</text>
+<text x="677" y="26" text-anchor="middle" fill="#152b46">Imagenette</text>
+<path d="M559.00 40.00L559.00 287.00" stroke="#d5e0ed" stroke-width="1"/>
+<text x="559" y="310" text-anchor="middle" fill="#152b46">-4</text>
+<path d="M618.00 40.00L618.00 287.00" stroke="#d5e0ed" stroke-width="1"/>
+<text x="618" y="310" text-anchor="middle" fill="#152b46">-2</text>
+<path d="M677.00 40.00L677.00 287.00" stroke="#889bb3" stroke-width="1"/>
+<text x="677" y="310" text-anchor="middle" fill="#152b46">0</text>
+<path d="M736.00 40.00L736.00 287.00" stroke="#d5e0ed" stroke-width="1"/>
+<text x="736" y="310" text-anchor="middle" fill="#152b46">2</text>
+<path d="M795.00 40.00L795.00 287.00" stroke="#d5e0ed" stroke-width="1"/>
+<text x="795" y="310" text-anchor="middle" fill="#152b46">4</text>
+<path d="M677.00 63.00L717.50 63.00" stroke="#155ea6" stroke-width="2.6"/>
+<path d="M677.00 57.00L677.00 69.00" stroke="#155ea6" stroke-width="1.5"/>
+<path d="M717.50 57.00L717.50 69.00" stroke="#155ea6" stroke-width="1.5"/>
+<circle cx="696.73" cy="63" r="5" fill="#155ea6"/>
+<text x="838" y="69" text-anchor="middle" fill="#155ea6">+0.67</text>
+<path d="M677.00 103.00L709.19 103.00" stroke="#155ea6" stroke-width="2.6"/>
+<path d="M677.00 97.00L677.00 109.00" stroke="#155ea6" stroke-width="1.5"/>
+<path d="M709.19 97.00L709.19 109.00" stroke="#155ea6" stroke-width="1.5"/>
+<circle cx="692.58" cy="103" r="5" fill="#155ea6"/>
+<text x="838" y="109" text-anchor="middle" fill="#155ea6">+0.53</text>
+<path d="M678.04 143.00L714.38 143.00" stroke="#155ea6" stroke-width="2.6"/>
+<path d="M678.04 137.00L678.04 149.00" stroke="#155ea6" stroke-width="1.5"/>
+<path d="M714.38 137.00L714.38 149.00" stroke="#155ea6" stroke-width="1.5"/>
+<circle cx="695.69" cy="143" r="5" fill="#155ea6"/>
+<text x="838" y="149" text-anchor="middle" fill="#155ea6">+0.63</text>
+<path d="M685.31 183.00L734.11 183.00" stroke="#155ea6" stroke-width="2.6"/>
+<path d="M685.31 177.00L685.31 189.00" stroke="#155ea6" stroke-width="1.5"/>
+<path d="M734.11 177.00L734.11 189.00" stroke="#155ea6" stroke-width="1.5"/>
+<circle cx="709.19" cy="183" r="5" fill="#155ea6"/>
+<text x="838" y="189" text-anchor="middle" fill="#155ea6">+1.09</text>
+<path d="M668.69 223.00L685.31 223.00" stroke="#155ea6" stroke-width="2.6"/>
+<path d="M668.69 217.00L668.69 229.00" stroke="#155ea6" stroke-width="1.5"/>
+<path d="M685.31 217.00L685.31 229.00" stroke="#155ea6" stroke-width="1.5"/>
+<circle cx="677.00" cy="223" r="5" fill="#155ea6"/>
+<text x="838" y="229" text-anchor="middle" fill="#155ea6">0.00</text>
+<path d="M671.81 263.00L682.19 263.00" stroke="#155ea6" stroke-width="2.6"/>
+<path d="M671.81 257.00L671.81 269.00" stroke="#155ea6" stroke-width="1.5"/>
+<path d="M682.19 257.00L682.19 269.00" stroke="#155ea6" stroke-width="1.5"/>
+<circle cx="677.00" cy="263" r="5" fill="#155ea6"/>
+<text x="838" y="269" text-anchor="middle" fill="#155ea6">0.00</text>
+<text x="5" y="353" text-anchor="start" fill="#152b46">点为三个种子的平均差。横线为按类别配对重采样的 95% 区间，向右表示改善。</text>
+</svg>
