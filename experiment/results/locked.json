@@ -1,0 +1,332 @@
+{
+  "splits": {
+    "food101": "aaa8677031ed381615aa42d1849e2c87a30adaba0fdbea074e66cec06dc6a749",
+    "imagenette": "4bd23943768b1dbaca96ea6fd89c0804a7bbc7de3c682c03f241e6cddf7a4727"
+  },
+  "source": {
+    "experiment/train.py": "5959234e8af82c2be97495c22cd66585df9f9dcba73081f2339e0376fde6bf8f",
+    "experiment/select.py": "2026de577b431070a4e615a4e5aa22738b2154a5dc70771685366e54d80c0e54",
+    "experiment/predict.py": "bf2236dba973248f243eb2064401906d604991adc4971acd0792b10379fec796",
+    "experiment/PROTOCOL.md": "75b4eed8619122d48e8745bc58d88683a890beab7f2dc2e219cf49bcb65ac514",
+    "experiment/evaluate.py": "7cd4c476e9c522128e698d9a002a362af82286f893f136d3f34a0b69c7a12bee",
+    "src/data.py": "874480fbad51cb5ba3574a1de46e107314481416f5d5bed0c856731f63fd6dfe",
+    "src/deep.py": "db7be56d9147aad48d48657c249c8af76ccf7777ff1396fd11e0996d2896d150",
+    "src/evaluate.py": "1aab3d69e042636881aeb115c7cd68569a1175c8105053d560cc284f7b5a9e77",
+    "src/refine.py": "85a0b50bbe0917dc23451b50bebf3c617ebf2c31f3a52c4525ae93d66aa63095",
+    "run_extension.py": "e6e3423a2437a009603d906bce4c47e8b39156ed0c0bdb2d075f106a1b9bd03d",
+    "src/models.py": "52876717abbfc84a76e2ad9904ac5c5ef7c2dc3b02c660924ac803aec6809bb5",
+    "src/combine.py": "0b72102daf287cc642af78725828c14e4077437d7f67721a03c044334f27e653"
+  },
+  "datasets": {
+    "food101": {
+      "selected": {
+        "name": "多尺度",
+        "mode": "multi",
+        "old_share": 0.0,
+        "correct": 391,
+        "nll": 0.41075187745497654,
+        "scale": 1.2613438037535605
+      },
+      "baseline_weights": {
+        "D1": 0.0,
+        "D2": 0.0,
+        "D3": 0.06422639066017197,
+        "D4": 0.1069572783812788,
+        "D5": 0.0,
+        "D1_avg": 0.0,
+        "D5_avg": 1.2699281638419193
+      },
+      "candidates": [
+        {
+          "name": "原 DeepAvg",
+          "mode": "old",
+          "old_share": 0.0,
+          "correct": 376,
+          "nll": 0.5377088919536691,
+          "scale": 1.0082754470562967
+        },
+        {
+          "name": "整图 160",
+          "mode": "160",
+          "old_share": 0.0,
+          "correct": 384,
+          "nll": 0.4384997728934646,
+          "scale": 1.2089347552186083
+        },
+        {
+          "name": "整图 192",
+          "mode": "192",
+          "old_share": 0.0,
+          "correct": 391,
+          "nll": 0.42379208933772194,
+          "scale": 1.2253271358485116
+        },
+        {
+          "name": "整图 224",
+          "mode": "224",
+          "old_share": 0.0,
+          "correct": 385,
+          "nll": 0.41319221051729005,
+          "scale": 1.2827965799210128
+        },
+        {
+          "name": "多尺度",
+          "mode": "multi",
+          "old_share": 0.0,
+          "correct": 391,
+          "nll": 0.41075187745497654,
+          "scale": 1.2613438037535605
+        },
+        {
+          "name": "多尺度＋中心",
+          "mode": "center",
+          "old_share": 0.0,
+          "correct": 388,
+          "nll": 0.4085309773518003,
+          "scale": 1.2438702897507194
+        },
+        {
+          "name": "多尺度＋五裁切",
+          "mode": "five",
+          "old_share": 0.0,
+          "correct": 389,
+          "nll": 0.4029348513518355,
+          "scale": 1.2703862031789888
+        },
+        {
+          "name": "多尺度＋旧25%",
+          "mode": "multi",
+          "old_share": 0.25,
+          "old_std": 1.9598883549526356,
+          "new_std": 1.5988664284421572,
+          "correct": 387,
+          "nll": 0.41112313570054526,
+          "scale": 2.095885711857299
+        },
+        {
+          "name": "多尺度＋旧50%",
+          "mode": "multi",
+          "old_share": 0.5,
+          "old_std": 1.9598883549526356,
+          "new_std": 1.5988664284421572,
+          "correct": 388,
+          "nll": 0.4297706583046234,
+          "scale": 2.130729680113717
+        },
+        {
+          "name": "多尺度＋五裁切＋旧25%",
+          "mode": "five",
+          "old_share": 0.25,
+          "old_std": 1.9598883549526356,
+          "new_std": 1.595294763395266,
+          "correct": 388,
+          "nll": 0.40474286431165213,
+          "scale": 2.1020433350974543
+        },
+        {
+          "name": "多尺度＋五裁切＋旧50%",
+          "mode": "five",
+          "old_share": 0.5,
+          "old_std": 1.9598883549526356,
+          "new_std": 1.595294763395266,
+          "correct": 386,
+          "nll": 0.424936547862101,
+          "scale": 2.134735619276709
+        }
+      ],
+      "checkpoints": [
+        {
+          "seed": 42,
+          "epoch": 75,
+          "size": 192,
+          "loss": 0.3428026138117284,
+          "correct": 387,
+          "nll": 0.4434819519519806,
+          "seconds": 129.43
+        },
+        {
+          "seed": 7,
+          "epoch": 63,
+          "size": 160,
+          "loss": 0.654771713445216,
+          "correct": 384,
+          "nll": 0.48464909195899963,
+          "seconds": 106.02
+        },
+        {
+          "seed": 2026,
+          "epoch": 72,
+          "size": 192,
+          "loss": 0.35727198471257715,
+          "correct": 388,
+          "nll": 0.46577751636505127,
+          "seconds": 123.38
+        }
+      ],
+      "models": {
+        "42/history.json": "52d501a9c3a48cbf3e2243dc37c42921107a39ee2f77195bb124378d001dc726",
+        "42/best.pt": "4844dc69bcd64259a40b5b216f8c684565bd1587f736b561b87f0c72953acd9a",
+        "7/history.json": "75b084a6814deb8087ece0109717c1e93786848df31b4d56a53f99a4d25e3929",
+        "7/best.pt": "f988630019b5fc2cd4e8ea4154d461b5a840f9586e8c461f7fb4e25f8f9e705c",
+        "2026/history.json": "2ab23a315e68d7993a471989c61ddb17af1e6256425d35e3450896a70be67554",
+        "2026/best.pt": "6a6d738b918aa55c548d51cbd737fd7066ba8e11704e364bd6b312ad88d294aa"
+      },
+      "validation_sha256": "38edc9735ad80d238aae4dbbfe706a8cffac79586082fcff3cca86ff9af3631c"
+    },
+    "imagenette": {
+      "selected": {
+        "name": "整图 224",
+        "mode": "224",
+        "old_share": 0.0,
+        "correct": 917,
+        "nll": 0.12777295180836834,
+        "scale": 1.5089343122526024
+      },
+      "baseline_weights": {
+        "D1": 0.0,
+        "D2": 0.0,
+        "D3": 0.05445343017280753,
+        "D4": 0.1460595728971197,
+        "D5": 0.06549169833414338,
+        "D1_avg": 0.2974076152271596,
+        "D5_avg": 0.9512502604959577
+      },
+      "candidates": [
+        {
+          "name": "原 DeepAvg",
+          "mode": "old",
+          "old_share": 0.0,
+          "correct": 881,
+          "nll": 0.2399578020842125,
+          "scale": 1.009819054862352
+        },
+        {
+          "name": "整图 160",
+          "mode": "160",
+          "old_share": 0.0,
+          "correct": 904,
+          "nll": 0.15850114637922175,
+          "scale": 1.476188843128469
+        },
+        {
+          "name": "整图 192",
+          "mode": "192",
+          "old_share": 0.0,
+          "correct": 910,
+          "nll": 0.140470313336026,
+          "scale": 1.4856735050073537
+        },
+        {
+          "name": "整图 224",
+          "mode": "224",
+          "old_share": 0.0,
+          "correct": 917,
+          "nll": 0.12777295180836834,
+          "scale": 1.5089343122526024
+        },
+        {
+          "name": "多尺度",
+          "mode": "multi",
+          "old_share": 0.0,
+          "correct": 915,
+          "nll": 0.13211918095835606,
+          "scale": 1.5267005137737673
+        },
+        {
+          "name": "多尺度＋中心",
+          "mode": "center",
+          "old_share": 0.0,
+          "correct": 915,
+          "nll": 0.13533493220648468,
+          "scale": 1.4958903346668473
+        },
+        {
+          "name": "多尺度＋五裁切",
+          "mode": "five",
+          "old_share": 0.0,
+          "correct": 917,
+          "nll": 0.13100603833690078,
+          "scale": 1.531783215240206
+        },
+        {
+          "name": "多尺度＋旧25%",
+          "mode": "multi",
+          "old_share": 0.25,
+          "old_std": 2.3930213666270936,
+          "new_std": 1.6460273793667883,
+          "correct": 914,
+          "nll": 0.1351725021179207,
+          "scale": 2.606813376457692
+        },
+        {
+          "name": "多尺度＋旧50%",
+          "mode": "multi",
+          "old_share": 0.5,
+          "old_std": 2.3930213666270936,
+          "new_std": 1.6460273793667883,
+          "correct": 908,
+          "nll": 0.15052566562898229,
+          "scale": 2.652853363094535
+        },
+        {
+          "name": "多尺度＋五裁切＋旧25%",
+          "mode": "five",
+          "old_share": 0.25,
+          "old_std": 2.3930213666270936,
+          "new_std": 1.6305770858506008,
+          "correct": 916,
+          "nll": 0.13354511751338483,
+          "scale": 2.599272057905825
+        },
+        {
+          "name": "多尺度＋五裁切＋旧50%",
+          "mode": "five",
+          "old_share": 0.5,
+          "old_std": 2.3930213666270936,
+          "new_std": 1.6305770858506008,
+          "correct": 911,
+          "nll": 0.1484704544655257,
+          "scale": 2.6546793994605205
+        }
+      ],
+      "checkpoints": [
+        {
+          "seed": 42,
+          "epoch": 77,
+          "size": 192,
+          "loss": 0.30130628699065654,
+          "correct": 907,
+          "nll": 0.2001292109489441,
+          "seconds": 270.16
+        },
+        {
+          "seed": 7,
+          "epoch": 78,
+          "size": 192,
+          "loss": 0.3015517740847219,
+          "correct": 910,
+          "nll": 0.19177481532096863,
+          "seconds": 292.57
+        },
+        {
+          "seed": 2026,
+          "epoch": 80,
+          "size": 192,
+          "loss": 0.3017801008602734,
+          "correct": 908,
+          "nll": 0.19542330503463745,
+          "seconds": 283.77
+        }
+      ],
+      "models": {
+        "42/history.json": "45c967baeb16058e30c0185acc1334d053a4bdefd7c5537624abce74d70cb606",
+        "42/best.pt": "8515881ec35aa9336392a0a6d326f4663b132ab4012572ec0ce5c404fac0f7e7",
+        "7/history.json": "3c2471665e041fe2dbdf6c26d16e12ffcf6a371ec438da417dc6efbbb16c0370",
+        "7/best.pt": "ea023cc2ff86ffb79d79bfb953637c64b72a530f4d79d113b8a9fe1b5a0c1178",
+        "2026/history.json": "a9a9fe2160469a29a4b0d09455e2b0cea75ee06033a2073494c08929f602e7d2",
+        "2026/best.pt": "8cf7fa6d20cee27a8fa3d778fe0c600584471f287207c430dd9484670b3e8a75"
+      },
+      "validation_sha256": "41ce9d53ad9913a123dbba7bb906e705313c9a64b9e2d78ced1e45b5993afb05"
+    }
+  }
+}

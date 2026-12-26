@@ -39,7 +39,8 @@ svg{display:block;width:100%;font-family:inherit}
 @media print{
   body{background:white;font-size:11pt;print-color-adjust:exact}
   section{max-width:none;padding:0;margin:0;break-after:page}
-  section:nth-child(2){font-size:10.5pt;line-height:1.55}
+  section:nth-child(2),section:nth-child(3){font-size:10.5pt;line-height:1.55}
+  section:nth-child(3) :is(td,th){padding-block:.31em}
   section:last-child{break-after:auto}
   .scroller{overflow:visible}
   h2{break-after:avoid;margin-top:1.1em}
@@ -92,7 +93,7 @@ def results(data):
         delta = 100 * (new["correct"] - old["correct"]) / n
         trend = "提高" if delta > 0 else "下降"
         outcome = f"{trend} {abs(delta):.2f} 个百分点" if delta else "与原方案持平"
-        lead.append(f'{name} 准确率为 <b>{new["correct"]/n:.2%}</b>，{outcome}。')
+        lead.append(f'{name} 选用{escape(new["name"])}，准确率为 <b>{new["correct"]/n:.2%}</b>，{outcome}。')
         for label, m in [("DeepAvg", old), ("入选方案", new)]:
             tag = ' class="divider"' if m is old and rows else ""
             cells = []
@@ -108,11 +109,15 @@ def results(data):
     main = table(["测试集", "模型", "判对数 / 总数", "准确率", "宏 F1"], rows,
                  "DeepAvg 是前一轮的深度融合模型。两轮均从随机权重开始训练，只使用课程图片。宏 F1 为各类别 F1 的算术平均。")
     paired = table(["测试集", "差值（百分点）", "95% 区间", "McNemar p 值"], stats,
-                   "差值为入选方案减 DeepAvg。按真实类别对图片成对重采样，区间反映测试样本的波动。双侧精确 McNemar 检验只用两种方向的改判数。")
+                   "差值为入选方案减 DeepAvg。按真实类别成对重采样 10,000 次，区间反映固定模型下的测试样本波动。双侧精确 McNemar 检验只用两种方向的改判数。")
+    uncertain = [escape(d["name"]) for d in data if d["ci"][0] <= 0 <= d["ci"][1]]
+    conclusion = ("、".join(uncertain) + "的区间包含零，单次差值还不足以确认稳定提升。") if uncertain else (
+        "两组区间均高于零，说明新增判对数超过新增错误数的趋势在成对抽样中较稳定。"
+        if all(d["ci"][0]>0 for d in data) else "区间描述本次固定预测的成对差异。")
     return page(1, "只用课程图像，分类准确率如何变化？",
                 f"<p>{''.join(lead)}</p>{main}<h2>纠正了多少错误，又引入了多少？</h2>{changes(data)}"
                 f"<h2>准确率差值有多大不确定性？</h2>{paired}"
-                "<aside>这两套测试集在以往实验中已使用。本轮只在验证集上选方案，冻结后才做最终测试。结果反映同一划分下的变化。</aside>")
+                f"<aside>{conclusion}这两套测试集在以往实验中已使用。本轮只在验证集上选方案，冻结后才做最终测试。结果反映同一划分下的变化。</aside>")
 
 
 def selection(summary):
@@ -134,8 +139,8 @@ def selection(summary):
             rows.append(f'<tr><td>{label}</td><td>{r["correct"]:,}</td>'
                         f'<td>{r["correct"]/d["val"]:.2%}</td><td>{r["nll"]:.4f}</td></tr>')
         content += f'<h2>{escape(d["name"])}　·　共 {len(ranked)} 个候选</h2>'
-        content += table(["候选方案", "验证判对数", "验证准确率", "验证 NLL ↓"], rows, style="candidates")
-    content += "<aside>每组最多展示五项，保留入选方案，其余按验证判对数从高到低排列，同分时负对数似然（NLL）较小者在前。NLL 越小，模型分给真实类别的概率在几何平均意义下越高。</aside>"
+        content += table(["候选方案", "验证判对数", "验证准确率", "交叉熵 ↓"], rows, style="candidates")
+    content += "<aside>每组最多展示五项，保留入选方案，其余按验证判对数从高到低排列，同分时交叉熵较小者在前。交叉熵越低，模型赋给真实类别的概率的几何平均值越高。</aside>"
     return page(2, "如何选出最终方案？", content)
 
 
@@ -166,6 +171,16 @@ def by_class(data):
             for r in (classes[0], classes[-1]) if gain(r)
         )
         content += table(["类别", "张数", "DeepAvg", "入选方案", "变化（百分点）"], rows, caption, "classes")
+    content += "<h2>排除跨分区相似候选，结果如何？</h2>"
+    extra = []
+    for d in data:
+        a = d["without_candidates"]
+        n = a["total"]
+        extra.append(f'<tr><td>{escape(d["name"])}</td><td>{n:,}</td>'
+                     f'<td>{a["old"]/n:.2%}</td><td>{a["new"]/n:.2%}</td>'
+                     f'<td>{signed((a["new"]-a["old"])*100/n)}</td></tr>')
+    content += table(["数据集","剩余张数","DeepAvg","入选方案","差值（百分点）"],extra,
+                     "只对固定预测重新计分。上轮宽松标记曾参考外部模型的近邻，可能包含同类不同图。这些标记未参与本轮训练、选型或主表计分。")
     return page(3, "哪些类别的召回率变化最大？", content)
 
 
