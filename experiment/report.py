@@ -1,0 +1,185 @@
+"""Turn the frozen evaluation summary into a standalone, printable Chinese report."""
+
+import argparse
+import json
+from html import escape
+from math import ceil
+from pathlib import Path
+
+STYLE = """
+*{box-sizing:border-box}
+body{margin:0;background:#edf0f4;color:#111;font:17px/1.62 Arial,"PingFang SC",
+  "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+section{max-width:880px;background:white;margin:1.4em auto;padding:2.5em 3.4em}
+header{display:flex;justify-content:space-between;border-bottom:1px solid #111;
+  padding-bottom:.45em;font-size:.88em;letter-spacing:.04em}
+h1{margin:.8em 0 .48em;font-size:1.85em;line-height:1.25}
+h2{margin:1.35em 0 .4em;font-size:1.17em}
+p{margin:.55em 0}b{color:#483e8c}
+figure{margin:.85em 0 0;break-inside:avoid}
+figcaption,aside{font-size:.9em;line-height:1.55;margin-top:.55em}
+aside{border-left:3px solid #483e8c;padding-left:.85em;margin-top:1.1em}
+.scroller{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:540px;font-size:.94em;
+  line-height:1.38;table-layout:fixed;border-block:1.6px solid #111}
+th,td{padding:.38em .2em;text-align:center;font-weight:400}
+th{border-bottom:1px solid #111}
+th:first-child,td:first-child{text-align:left;width:25%;overflow-wrap:anywhere}
+.divider{border-top:1px solid #a9adbb}
+svg{display:block;width:100%;font-family:inherit}
+.paired{min-width:540px}
+.candidates :is(th,td):first-child{width:48%}
+.candidates :is(th,td){padding-block:.25em}
+.classes :is(th,td):first-child{width:22%}
+.classes th:last-child{width:33%}
+.change{display:grid;grid-template-columns:1fr 4em;align-items:center}
+.change span{text-align:right}
+@media(max-width:740px){section{padding:1.25em;margin:.6em auto}body{font-size:15px}}
+@page{size:A4;margin:15mm 16mm}
+@media print{
+  body{background:white;font-size:11pt;print-color-adjust:exact}
+  section{max-width:none;padding:0;margin:0;break-after:page}
+  section:nth-child(2){font-size:10.5pt;line-height:1.55}
+  section:last-child{break-after:auto}
+  .scroller{overflow:visible}
+  h2{break-after:avoid;margin-top:1.1em}
+}
+"""
+
+
+def page(number, heading, content):
+    return f"""<section><header>智能信息处理的统计方法　·　PJ4 图像分类
+    <span>{number} / 3</span></header><h1>{heading}</h1>{content}</section>"""
+
+
+def table(headings, rows, caption="", style=""):
+    head = "".join(f'<th scope="col">{h}</th>' for h in headings)
+    note = f"<figcaption>{caption}</figcaption>" if caption else ""
+    return f"""<figure><div class="scroller"><table class="{style}"><thead><tr>{head}</tr>
+    </thead><tbody>{''.join(rows)}</tbody></table></div>{note}</figure>"""
+
+
+def signed(value):
+    return f"{value:+.2f}" if value else "0.00"
+
+
+def changes(data):
+    """Use one count scale on either side of zero and on both rows."""
+    unit = 158 / max(1, *(max(d['broken'], d['fixed']) for d in data))
+    parts = ['<path d="M390 35V144" stroke="black"/>']
+    for x, title in [(290, "新增错误"), (490, "纠正错误"), (690, "净增判对数")]:
+        parts.append(f'<text x="{x}" y="21" text-anchor="middle">{title}</text>')
+    for y, d in zip((63, 117), data):
+        parts.append(f'<text x="0" y="{y+6}">{escape(d["name"])}</text>')
+        for n, sign, color in [(d["broken"], -1, "#dc8969"), (d["fixed"], 1, "#1b76d2")]:
+            w = n * unit
+            x, anchor = (390-w, "end") if sign < 0 else (390, "start")
+            parts.append(f'<rect x="{x}" y="{y-12}" width="{w}" height="24" fill="{color}"/>'
+                         f'<text x="{390+sign*(w+9)}" y="{y+6}" text-anchor="{anchor}">{n}</text>')
+        net = d["fixed"] - d["broken"]
+        parts.append(f'<text x="690" y="{y+6}" text-anchor="middle">{net:+d}</text>')
+    return f"""<figure><div class="scroller"><svg class="paired" viewBox="0 0 760 148"
+    xmlns="http://www.w3.org/2000/svg" font-size="17" role="img">
+    <title>逐张比较入选方案与 DeepAvg 的预测，单位为张</title>{''.join(parts)}</svg></div>
+    <figcaption>左侧为原来判对、现在判错的图片，右侧为原来判错、现在判对的图片。两侧共用同一计数尺度。</figcaption></figure>"""
+
+
+def results(data):
+    rows, stats, lead = [], [], []
+    for d in data:
+        name, n = escape(d["name"]), d["total"]
+        old, new = d["baseline"], d["selected"]
+        delta = 100 * (new["correct"] - old["correct"]) / n
+        trend = "提高" if delta > 0 else "下降"
+        outcome = f"{trend} {abs(delta):.2f} 个百分点" if delta else "与原方案持平"
+        lead.append(f'{name} 准确率为 <b>{new["correct"]/n:.2%}</b>，{outcome}。')
+        for label, m in [("DeepAvg", old), ("入选方案", new)]:
+            tag = ' class="divider"' if m is old and rows else ""
+            cells = []
+            for key, value in [("correct", f'{m["correct"]/n:.2%}'), ("macro_f1", f'{m["macro_f1"]:.4f}')]:
+                best = m[key] == max(old[key], new[key])
+                cells.append(f'<td>{"<b>"+value+"</b>" if best else value}</td>')
+            rows.append(f'<tr{tag}><td>{name if m is old else ""}</td><td>{label}</td>'
+                        f'<td>{m["correct"]:,} / {n:,}</td>{"".join(cells)}</tr>')
+        lo, hi = d["ci"]
+        p = "&lt;0.0001" if d["p"] < 0.0001 else f'{d["p"]:.4f}'
+        stats.append(f"<tr><td>{name}</td><td>{signed(delta)}</td>"
+                     f"<td>[{lo:.2f}, {hi:.2f}]</td><td>{p}</td></tr>")
+    main = table(["测试集", "模型", "判对数 / 总数", "准确率", "宏 F1"], rows,
+                 "DeepAvg 是前一轮的深度融合模型。两轮均从随机权重开始训练，只使用课程图片。宏 F1 为各类别 F1 的算术平均。")
+    paired = table(["测试集", "差值（百分点）", "95% 区间", "McNemar p 值"], stats,
+                   "差值为入选方案减 DeepAvg。按真实类别对图片成对重采样，区间反映测试样本的波动。双侧精确 McNemar 检验只用两种方向的改判数。")
+    return page(1, "只用课程图像，分类准确率如何变化？",
+                f"<p>{''.join(lead)}</p>{main}<h2>纠正了多少错误，又引入了多少？</h2>{changes(data)}"
+                f"<h2>准确率差值有多大不确定性？</h2>{paired}"
+                "<aside>这两套测试集在以往实验中已使用。本轮只在验证集上选方案，冻结后才做最终测试。结果反映同一划分下的变化。</aside>")
+
+
+def selection(summary):
+    data = summary["datasets"]
+    split = table(["数据集", "训练", "验证", "测试"], [
+        f'<tr><td>{escape(d["name"])}</td><td>{d["train"]:,}</td><td>{d["val"]:,}</td>'
+        f'<td>{d["total"]:,}</td></tr>' for d in data
+    ])
+    content = f'<p>{escape(summary["method"])}</p>{split}<h2>沿用 PJ3 划分，仅用验证集选型</h2>'
+    content += f'<p>{escape(summary["rule"])}</p>'
+    for d in data:
+        chosen = d["selected"]["name"]
+        ranked = sorted(d["candidates"], key=lambda r: (-r["correct"], r["nll"]))
+        rows, shown = [], ranked[:5]
+        if not any(r["name"] == chosen for r in shown):
+            shown[-1] = next(r for r in ranked if r["name"] == chosen)
+        for r in shown:
+            label = escape(r["name"]) + ("（入选）" if r["name"] == chosen else "")
+            rows.append(f'<tr><td>{label}</td><td>{r["correct"]:,}</td>'
+                        f'<td>{r["correct"]/d["val"]:.2%}</td><td>{r["nll"]:.4f}</td></tr>')
+        content += f'<h2>{escape(d["name"])}　·　共 {len(ranked)} 个候选</h2>'
+        content += table(["候选方案", "验证判对数", "验证准确率", "验证 NLL ↓"], rows, style="candidates")
+    content += "<aside>每组最多展示五项，保留入选方案，其余按验证判对数从高到低排列，同分时负对数似然（NLL）较小者在前。NLL 越小，模型分给真实类别的概率在几何平均意义下越高。</aside>"
+    return page(2, "如何选出最终方案？", content)
+
+
+def by_class(data):
+    def gain(r):
+        return 100 * (r["new"] - r["old"]) / r["total"]
+
+    bound = max(1, ceil(max(abs(gain(r)) for d in data for r in d["classes"])))
+    content = f"""<p>召回率是该类测试图中判对的比例。按变化从高到低排序，蓝条向右表示提高，橙条向左表示下降。
+    两组横轴的范围均为 ±{bound} 个百分点。</p>"""
+    for d in data:
+        rows = []
+        classes = sorted(d["classes"], key=gain, reverse=True)
+        for r in classes:
+            n, delta = r["total"], gain(r)
+            w = abs(delta) * 90 / bound
+            x, color = (90, "#1b76d2") if delta >= 0 else (90-w, "#dc8969")
+            rows.append(f"""<tr><td>{escape(r["name"])}</td><td>{n}</td>
+                <td>{r["old"]/n:.2%}</td><td>{r["new"]/n:.2%}</td><td>
+                <div class="change"><svg viewBox="0 0 180 18" xmlns="http://www.w3.org/2000/svg">
+                <title>判对数从 {r["old"]} 张变为 {r["new"]} 张</title>
+                <rect x="{x}" width="{w}" height="14" y="2" fill="{color}"/>
+                <path d="M90 0V18" stroke="black"/></svg><span>{signed(delta)}</span></div></td></tr>""")
+        up, down = sum(gain(r)>0 for r in classes), sum(gain(r)<0 for r in classes)
+        content += f'<h2>{escape(d["name"])}　·　{up} 类提高，{len(classes)-up-down} 类持平，{down} 类下降</h2>'
+        caption = "".join(
+            f'{escape(r["name"])}共 {r["total"]} 张，判对数由 {r["old"]} 张变为 {r["new"]} 张。'
+            for r in (classes[0], classes[-1]) if gain(r)
+        )
+        content += table(["类别", "张数", "DeepAvg", "入选方案", "变化（百分点）"], rows, caption, "classes")
+    return page(3, "哪些类别的召回率变化最大？", content)
+
+
+def render(summary):
+    data = summary["datasets"]
+    return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PJ4 图像分类 · 从头训练的实验结果</title><style>{STYLE}</style></head>
+    <body>{results(data)}{selection(summary)}{by_class(data)}</body></html>"""
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("run_directory", type=Path)
+    root = parser.parse_args().run_directory
+    summary = json.loads((root / "summary.json").read_text(encoding="utf-8"))
+    (root / "report.html").write_text(render(summary), encoding="utf-8")
