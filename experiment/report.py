@@ -107,17 +107,20 @@ def results(data):
         stats.append(f"<tr><td>{name}</td><td>{signed(delta)}</td>"
                      f"<td>[{lo:.2f}, {hi:.2f}]</td><td>{p}</td></tr>")
     main = table(["测试集", "模型", "判对数 / 总数", "准确率", "宏 F1"], rows,
-                 "DeepAvg 是前一轮的深度融合模型。两轮均从随机权重开始训练，只使用课程图片。宏 F1 为各类别 F1 的算术平均。")
+                 "DeepAvg 是上一轮的深度融合基线。两轮均从随机权重开始训练，只用课程图片。宏 F1 对各类等权。")
     paired = table(["测试集", "差值（百分点）", "95% 区间", "McNemar p 值"], stats,
                    "差值为入选方案减 DeepAvg。按真实类别成对重采样 10,000 次，区间反映固定模型下的测试样本波动。双侧精确 McNemar 检验只用两种方向的改判数。")
     uncertain = [escape(d["name"]) for d in data if d["ci"][0] <= 0 <= d["ci"][1]]
     conclusion = ("、".join(uncertain) + "的区间包含零，单次差值还不足以确认稳定提升。") if uncertain else (
-        "两组区间均高于零，说明新增判对数超过新增错误数的趋势在成对抽样中较稳定。"
+        "两组区间都在零以上，说明按图片重采样后，两套数据上的提升仍较稳定。"
         if all(d["ci"][0]>0 for d in data) else "区间描述本次固定预测的成对差异。")
+    both_new = all(d["selected"]["name"] != "原 DeepAvg" and "旧" not in d["selected"]["name"] for d in data)
+    detail = ("<p>两个入选方案都使用三个从头训练的 D5 模型。验证集选择了不同的推理尺寸，都没有加入旧网络。"
+              "两轮的差异来自整套训练和推理改动，不能单独归因于提高分辨率。</p>" if both_new else "")
     return page(1, "只用课程图像，分类准确率如何变化？",
-                f"<p>{''.join(lead)}</p>{main}<h2>纠正了多少错误，又引入了多少？</h2>{changes(data)}"
+                f"<p>{''.join(lead)}</p>{main}{detail}<h2>纠正了多少错误，又引入了多少？</h2>{changes(data)}"
                 f"<h2>准确率差值有多大不确定性？</h2>{paired}"
-                f"<aside>{conclusion}这两套测试集在以往实验中已使用。本轮只在验证集上选方案，冻结后才做最终测试。结果反映同一划分下的变化。</aside>")
+                f"<aside>{conclusion}本轮沿用以往实验的测试集，只在验证集上选方案，冻结后再测试。区间不包含重新训练带来的波动。</aside>")
 
 
 def selection(summary):
@@ -128,6 +131,10 @@ def selection(summary):
     ])
     content = f'<p>{escape(summary["method"])}</p>{split}<h2>沿用 PJ3 划分，仅用验证集选型</h2>'
     content += f'<p>{escape(summary["rule"])}</p>'
+    content += ("<p>多尺度取 160、192、224 像素整图的平均。五裁切取四角和中心，裁切组与整图组各占一半。"
+                "两个验证集都出现了判对数并列，表中用交叉熵区分同分方案。</p>" if
+                all(sum(r["correct"]==max(q["correct"] for q in d["candidates"]) for r in d["candidates"])>1
+                    for d in data) else "<p>多尺度取 160、192、224 像素整图的平均。五裁切取四角和中心。</p>")
     for d in data:
         chosen = d["selected"]["name"]
         ranked = sorted(d["candidates"], key=lambda r: (-r["correct"], r["nll"]))
@@ -136,11 +143,15 @@ def selection(summary):
             shown[-1] = next(r for r in ranked if r["name"] == chosen)
         for r in shown:
             label = escape(r["name"]) + ("（入选）" if r["name"] == chosen else "")
+            if r["name"] == chosen:
+                label=f"<b>{label}</b>"
             rows.append(f'<tr><td>{label}</td><td>{r["correct"]:,}</td>'
                         f'<td>{r["correct"]/d["val"]:.2%}</td><td>{r["nll"]:.4f}</td></tr>')
         content += f'<h2>{escape(d["name"])}　·　共 {len(ranked)} 个候选</h2>'
         content += table(["候选方案", "验证判对数", "验证准确率", "交叉熵 ↓"], rows, style="candidates")
-    content += "<aside>每组最多展示五项，保留入选方案，其余按验证判对数从高到低排列，同分时交叉熵较小者在前。交叉熵越低，模型赋给真实类别的概率的几何平均值越高。</aside>"
+    content += ("<aside>展示验证排名前五。每项用验证集拟合一个正的分数缩放系数，不改变类别排序。"
+                "校准后的交叉熵越低，模型分给真实类别的概率的几何平均值越高。"
+                "验证集同时用于选轮次和选方案，最终评价见第 1 页。</aside>")
     return page(2, "如何选出最终方案？", content)
 
 
@@ -151,19 +162,25 @@ def by_class(data):
     bound = max(1, ceil(max(abs(gain(r)) for d in data for r in d["classes"])))
     content = f"""<p>召回率是该类测试图中判对的比例。按变化从高到低排序，蓝条向右表示提高，橙条向左表示下降。
     两组横轴的范围均为 ±{bound} 个百分点。</p>"""
+    positive = all(gain(r)>=0 for d in data for r in d["classes"])
+    if positive:
+        content = (f"<p>召回率是该类测试图中判对的比例。下表按增幅从高到低排列，"
+                   f"蓝条表示相对 DeepAvg 的变化，横轴统一为 0 至 {bound} 个百分点。</p>")
     for d in data:
         rows = []
         classes = sorted(d["classes"], key=gain, reverse=True)
         for r in classes:
             n, delta = r["total"], gain(r)
-            w = abs(delta) * 90 / bound
+            w = abs(delta) * (180 if positive else 90) / bound
             x, color = (90, "#1b76d2") if delta >= 0 else (90-w, "#dc8969")
+            if positive:
+                x = 0
             rows.append(f"""<tr><td>{escape(r["name"])}</td><td>{n}</td>
                 <td>{r["old"]/n:.2%}</td><td>{r["new"]/n:.2%}</td><td>
                 <div class="change"><svg viewBox="0 0 180 18" xmlns="http://www.w3.org/2000/svg">
                 <title>判对数从 {r["old"]} 张变为 {r["new"]} 张</title>
                 <rect x="{x}" width="{w}" height="14" y="2" fill="{color}"/>
-                <path d="M90 0V18" stroke="black"/></svg><span>{signed(delta)}</span></div></td></tr>""")
+                <path d="M{0 if positive else 90} 0V18" stroke="black"/></svg><span>{signed(delta)}</span></div></td></tr>""")
         up, down = sum(gain(r)>0 for r in classes), sum(gain(r)<0 for r in classes)
         content += f'<h2>{escape(d["name"])}　·　{up} 类提高，{len(classes)-up-down} 类持平，{down} 类下降</h2>'
         caption = "".join(

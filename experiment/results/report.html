@@ -1,0 +1,137 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PJ4 图像分类 · 从头训练的实验结果</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf0f4;color:#111;font:17px/1.62 Arial,"PingFang SC",
+  "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+section{max-width:880px;background:white;margin:1.4em auto;padding:2.5em 3.4em}
+header{display:flex;justify-content:space-between;border-bottom:1px solid #111;
+  padding-bottom:.45em;font-size:.88em;letter-spacing:.04em}
+h1{margin:.8em 0 .48em;font-size:1.85em;line-height:1.25}
+h2{margin:1.35em 0 .4em;font-size:1.17em}
+p{margin:.55em 0}b{color:#483e8c}
+figure{margin:.85em 0 0;break-inside:avoid}
+figcaption,aside{font-size:.9em;line-height:1.55;margin-top:.55em}
+aside{border-left:3px solid #483e8c;padding-left:.85em;margin-top:1.1em}
+.scroller{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:540px;font-size:.94em;
+  line-height:1.38;table-layout:fixed;border-block:1.6px solid #111}
+th,td{padding:.38em .2em;text-align:center;font-weight:400}
+th{border-bottom:1px solid #111}
+th:first-child,td:first-child{text-align:left;width:25%;overflow-wrap:anywhere}
+.divider{border-top:1px solid #a9adbb}
+svg{display:block;width:100%;font-family:inherit}
+.paired{min-width:540px}
+.candidates :is(th,td):first-child{width:48%}
+.candidates :is(th,td){padding-block:.25em}
+.classes :is(th,td):first-child{width:22%}
+.classes th:last-child{width:33%}
+.change{display:grid;grid-template-columns:1fr 4em;align-items:center}
+.change span{text-align:right}
+@media(max-width:740px){section{padding:1.25em;margin:.6em auto}body{font-size:15px}}
+@page{size:A4;margin:15mm 16mm}
+@media print{
+  body{background:white;font-size:11pt;print-color-adjust:exact}
+  section{max-width:none;padding:0;margin:0;break-after:page}
+  section:nth-child(2),section:nth-child(3){font-size:10.5pt;line-height:1.55}
+  section:nth-child(3) :is(td,th){padding-block:.31em}
+  section:last-child{break-after:auto}
+  .scroller{overflow:visible}
+  h2{break-after:avoid;margin-top:1.1em}
+}
+</style></head>
+    <body><section><header>智能信息处理的统计方法　·　PJ4 图像分类
+    <span>1 / 3</span></header><h1>只用课程图像，分类准确率如何变化？</h1><p>Food-101 六类 选用多尺度，准确率为 <b>91.40%</b>，提高 6.47 个百分点。Imagenette 选用整图 224，准确率为 <b>94.78%</b>，提高 4.00 个百分点。</p><figure><div class="scroller"><table class=""><thead><tr><th scope="col">测试集</th><th scope="col">模型</th><th scope="col">判对数 / 总数</th><th scope="col">准确率</th><th scope="col">宏 F1</th></tr>
+    </thead><tbody><tr><td>Food-101 六类</td><td>DeepAvg</td><td>1,274 / 1,500</td><td>84.93%</td><td>0.8494</td></tr><tr><td></td><td>入选方案</td><td>1,371 / 1,500</td><td><b>91.40%</b></td><td><b>0.9141</b></td></tr><tr class="divider"><td>Imagenette</td><td>DeepAvg</td><td>3,563 / 3,925</td><td>90.78%</td><td>0.9077</td></tr><tr><td></td><td>入选方案</td><td>3,720 / 3,925</td><td><b>94.78%</b></td><td><b>0.9476</b></td></tr></tbody></table></div><figcaption>DeepAvg 是上一轮的深度融合基线。两轮均从随机权重开始训练，只用课程图片。宏 F1 对各类等权。</figcaption></figure><p>两个入选方案都使用三个从头训练的 D5 模型。验证集选择了不同的推理尺寸，都没有加入旧网络。两轮的差异来自整套训练和推理改动，不能单独归因于提高分辨率。</p><h2>纠正了多少错误，又引入了多少？</h2><figure><div class="scroller"><svg class="paired" viewBox="0 0 760 148"
+    xmlns="http://www.w3.org/2000/svg" font-size="17" role="img">
+    <title>逐张比较入选方案与 DeepAvg 的预测，单位为张</title><path d="M390 35V144" stroke="black"/><text x="290" y="21" text-anchor="middle">新增错误</text><text x="490" y="21" text-anchor="middle">纠正错误</text><text x="690" y="21" text-anchor="middle">净增判对数</text><text x="0" y="69">Food-101 六类</text><rect x="373.81463414634146" y="51" width="16.18536585365854" height="24" fill="#dc8969"/><text x="364.81463414634146" y="69" text-anchor="end">21</text><rect x="390" y="51" width="90.94634146341464" height="24" fill="#1b76d2"/><text x="489.9463414634146" y="69" text-anchor="start">118</text><text x="690" y="69" text-anchor="middle">+97</text><text x="0" y="123">Imagenette</text><rect x="353.0048780487805" y="105" width="36.99512195121952" height="24" fill="#dc8969"/><text x="344.0048780487805" y="123" text-anchor="end">48</text><rect x="390" y="105" width="158.0" height="24" fill="#1b76d2"/><text x="557.0" y="123" text-anchor="start">205</text><text x="690" y="123" text-anchor="middle">+157</text></svg></div>
+    <figcaption>左侧为原来判对、现在判错的图片，右侧为原来判错、现在判对的图片。两侧共用同一计数尺度。</figcaption></figure><h2>准确率差值有多大不确定性？</h2><figure><div class="scroller"><table class=""><thead><tr><th scope="col">测试集</th><th scope="col">差值（百分点）</th><th scope="col">95% 区间</th><th scope="col">McNemar p 值</th></tr>
+    </thead><tbody><tr><td>Food-101 六类</td><td>+6.47</td><td>[4.93, 8.00]</td><td>&lt;0.0001</td></tr><tr><td>Imagenette</td><td>+4.00</td><td>[3.24, 4.79]</td><td>&lt;0.0001</td></tr></tbody></table></div><figcaption>差值为入选方案减 DeepAvg。按真实类别成对重采样 10,000 次，区间反映固定模型下的测试样本波动。双侧精确 McNemar 检验只用两种方向的改判数。</figcaption></figure><aside>两组区间都在零以上，说明按图片重采样后，两套数据上的提升仍较稳定。本轮沿用以往实验的测试集，只在验证集上选方案，冻结后再测试。区间不包含重新训练带来的波动。</aside></section><section><header>智能信息处理的统计方法　·　PJ4 图像分类
+    <span>2 / 3</span></header><h1>如何选出最终方案？</h1><p>保留双路径网络，用相加和逐位置相乘融合中层、末层特征。输入边长从 128 像素开始，再提高到 160、192 像素，三阶段各 40、28、12 轮。最后 10 轮停用 CutMix。每个视角加入水平翻转，再对 42、7、2026 三个种子的分数等权平均。</p><figure><div class="scroller"><table class=""><thead><tr><th scope="col">数据集</th><th scope="col">训练</th><th scope="col">验证</th><th scope="col">测试</th></tr>
+    </thead><tbody><tr><td>Food-101 六类</td><td>4,050</td><td>450</td><td>1,500</td></tr><tr><td>Imagenette</td><td>8,522</td><td>947</td><td>3,925</td></tr></tbody></table></div></figure><h2>沿用 PJ3 划分，仅用验证集选型</h2><p>每个种子用验证集选轮次。比较三个整图尺寸、多尺度均值、加入中心或五处裁切的结果，以及与旧基线的组合。“旧”后数字为统一分数尺度后 DeepAvg 的占比。验证判对数多者入选，并列时选校准后交叉熵较低者。</p><p>多尺度取 160、192、224 像素整图的平均。五裁切取四角和中心，裁切组与整图组各占一半。两个验证集都出现了判对数并列，表中用交叉熵区分同分方案。</p><h2>Food-101 六类　·　共 11 个候选</h2><figure><div class="scroller"><table class="candidates"><thead><tr><th scope="col">候选方案</th><th scope="col">验证判对数</th><th scope="col">验证准确率</th><th scope="col">交叉熵 ↓</th></tr>
+    </thead><tbody><tr><td><b>多尺度（入选）</b></td><td>391</td><td>86.89%</td><td>0.4108</td></tr><tr><td>整图 192</td><td>391</td><td>86.89%</td><td>0.4238</td></tr><tr><td>多尺度＋五裁切</td><td>389</td><td>86.44%</td><td>0.4029</td></tr><tr><td>多尺度＋五裁切＋旧25%</td><td>388</td><td>86.22%</td><td>0.4047</td></tr><tr><td>多尺度＋中心</td><td>388</td><td>86.22%</td><td>0.4085</td></tr></tbody></table></div></figure><h2>Imagenette　·　共 11 个候选</h2><figure><div class="scroller"><table class="candidates"><thead><tr><th scope="col">候选方案</th><th scope="col">验证判对数</th><th scope="col">验证准确率</th><th scope="col">交叉熵 ↓</th></tr>
+    </thead><tbody><tr><td><b>整图 224（入选）</b></td><td>917</td><td>96.83%</td><td>0.1278</td></tr><tr><td>多尺度＋五裁切</td><td>917</td><td>96.83%</td><td>0.1310</td></tr><tr><td>多尺度＋五裁切＋旧25%</td><td>916</td><td>96.73%</td><td>0.1335</td></tr><tr><td>多尺度</td><td>915</td><td>96.62%</td><td>0.1321</td></tr><tr><td>多尺度＋中心</td><td>915</td><td>96.62%</td><td>0.1353</td></tr></tbody></table></div></figure><aside>展示验证排名前五。每项用验证集拟合一个正的分数缩放系数，不改变类别排序。校准后的交叉熵越低，模型分给真实类别的概率的几何平均值越高。验证集同时用于选轮次和选方案，最终评价见第 1 页。</aside></section><section><header>智能信息处理的统计方法　·　PJ4 图像分类
+    <span>3 / 3</span></header><h1>哪些类别的召回率变化最大？</h1><p>召回率是该类测试图中判对的比例。下表按增幅从高到低排列，蓝条表示相对 DeepAvg 的变化，横轴统一为 0 至 10 个百分点。</p><h2>Food-101 六类　·　6 类提高，0 类持平，0 类下降</h2><figure><div class="scroller"><table class="classes"><thead><tr><th scope="col">类别</th><th scope="col">张数</th><th scope="col">DeepAvg</th><th scope="col">入选方案</th><th scope="col">变化（百分点）</th></tr>
+    </thead><tbody><tr><td>寿司</td><td>250</td>
+                <td>82.00%</td><td>91.60%</td><td>
+                <div class="change"><svg viewBox="0 0 180 18" xmlns="http://www.w3.org/2000/svg">
+                <title>判对数从 205 张变为 229 张</title>
+                <rect x="0" width="172.8" height="14" y="2" fill="#1b76d2"/>
+                <path d="M0 0V18" stroke="black"/></svg><span>+9.60</span></div></td></tr><tr><td>章鱼烧</td><td>250</td>
+                <td>84.40%</td><td>92.40%</td><td>
+                <div class="change"><svg viewBox="0 0 180 18" xmlns="http://www.w3.org/2000/svg">
+                <title>判对数从 211 张变为 231 张</title>
+                <rect x="0" width="144.0" height="14" y="2" fill="#1b76d2"/>
+                <path d="M0 0V18" stroke="black"/></svg><span>+8.00</span></div></td></tr><tr><td>华夫饼</td><td>250</td>
+                <td>84.40%</td><td>92.00%</td><td>
+                <div class="change"><svg viewBox="0 0 180 18" xmlns="http://www.w3.org/2000/svg">
+                <title>判对数从 211 张变为 230 张</title>
+                <rect x="0" width="136.8" height="14" y="2" fill="#1b76d2"/>
+                <path d="M0 0V18" stroke="black"/></svg><span>+7.60</span></div></td></tr><tr><td>金枪鱼塔塔</td><td>250</td>
+                <td>83.60%</td><td>90.80%</td><td>
+                <div class="change"><svg viewBox="0 0 180 18" xmlns="http://www.w3.org/2000/svg">
+                <title>判对数从 209 张变为 227 张</title>
+                <rect x="0" width="129.6" height="14" y="2" fill="#1b76d2"/>
+                <path d="M0 0V18" stroke="black"/></svg><span>+7.20</span></div></td></tr><tr><td>塔可</td><td>250</td>
+                <td>83.20%</td><td>88.00%</td><td>
+                <div class="change"><svg viewBox="0 0 180 18" xmlns="http://www.w3.org/2000/svg">
+                <title>判对数从 208 张变为 220 张</title>
+                <rect x="0" width="86.4" height="14" y="2" fill="#1b76d2"/>
+                <path d="M0 0V18" stroke="black"/></svg><span>+4.80</span></div></td></tr><tr><td>提拉米苏</td><td>250</td>
+                <td>92.00%</td><td>93.60%</td><td>
+                <div class="change"><svg viewBox="0 0 180 18" xmlns="http://www.w3.org/2000/svg">
+                <title>判对数从 230 张变为 234 张</title>
+                <rect x="0" width="28.8" height="14" y="2" fill="#1b76d2"/>
+                <path d="M0 0V18" stroke="black"/></svg><span>+1.60</span></div></td></tr></tbody></table></div><figcaption>寿司共 250 张，判对数由 205 张变为 229 张。提拉米苏共 250 张，判对数由 230 张变为 234 张。</figcaption></figure><h2>Imagenette　·　10 类提高，0 类持平，0 类下降</h2><figure><div class="scroller"><table class="classes"><thead><tr><th scope="col">类别</th><th scope="col">张数</th><th scope="col">DeepAvg</th><th scope="col">入选方案</th><th scope="col">变化（百分点）</th></tr>
+    </thead><tbody><tr><td>加油机</td><td>419</td>
+                <td>81.86%</td><td>91.65%</td><td>
+                <div class="change"><svg viewBox="0 0 180 18" xmlns="http://www.w3.org/2000/svg">
+                <title>判对数从 343 张变为 384 张</title>
+                <rect x="0" width="176.13365155131265" height="14" y="2" fill="#1b76d2"/>
+                <path d="M0 0V18" stroke="black"/></svg><span>+9.79</span></div></td></tr><tr><td>链锯</td><td>386</td>
+                <td>83.16%</td><td>88.60%</td><td>
+                <div class="change"><svg viewBox="0 0 180 18" xmlns="http://www.w3.org/2000/svg">
+                <title>判对数从 321 张变为 342 张</title>
+                <rect x="0" width="97.92746113989637" height="14" y="2" fill="#1b76d2"/>
+                <path d="M0 0V18" stroke="black"/></svg><span>+5.44</span></div></td></tr><tr><td>高尔夫球</td><td>399</td>
+                <td>91.98%</td><td>96.24%</td><td>
+                <div class="change"><svg viewBox="0 0 180 18" xmlns="http://www.w3.org/2000/svg">
+                <title>判对数从 367 张变为 384 张</title>
+                <rect x="0" width="76.69172932330828" height="14" y="2" fill="#1b76d2"/>
+                <path d="M0 0V18" stroke="black"/></svg><span>+4.26</span></div></td></tr><tr><td>丁鱥</td><td>387</td>
+                <td>93.28%</td><td>97.42%</td><td>
+                <div class="change"><svg viewBox="0 0 180 18" xmlns="http://www.w3.org/2000/svg">
+                <title>判对数从 361 张变为 377 张</title>
+                <rect x="0" width="74.41860465116278" height="14" y="2" fill="#1b76d2"/>
+                <path d="M0 0V18" stroke="black"/></svg><span>+4.13</span></div></td></tr><tr><td>录音机</td><td>357</td>
+                <td>92.44%</td><td>96.36%</td><td>
+                <div class="change"><svg viewBox="0 0 180 18" xmlns="http://www.w3.org/2000/svg">
+                <title>判对数从 330 张变为 344 张</title>
+                <rect x="0" width="70.58823529411765" height="14" y="2" fill="#1b76d2"/>
+                <path d="M0 0V18" stroke="black"/></svg><span>+3.92</span></div></td></tr><tr><td>英国史宾格犬</td><td>395</td>
+                <td>94.18%</td><td>97.72%</td><td>
+                <div class="change"><svg viewBox="0 0 180 18" xmlns="http://www.w3.org/2000/svg">
+                <title>判对数从 372 张变为 386 张</title>
+                <rect x="0" width="63.79746835443037" height="14" y="2" fill="#1b76d2"/>
+                <path d="M0 0V18" stroke="black"/></svg><span>+3.54</span></div></td></tr><tr><td>垃圾车</td><td>389</td>
+                <td>90.75%</td><td>94.09%</td><td>
+                <div class="change"><svg viewBox="0 0 180 18" xmlns="http://www.w3.org/2000/svg">
+                <title>判对数从 353 张变为 366 张</title>
+                <rect x="0" width="60.15424164524423" height="14" y="2" fill="#1b76d2"/>
+                <path d="M0 0V18" stroke="black"/></svg><span>+3.34</span></div></td></tr><tr><td>教堂</td><td>409</td>
+                <td>93.89%</td><td>96.33%</td><td>
+                <div class="change"><svg viewBox="0 0 180 18" xmlns="http://www.w3.org/2000/svg">
+                <title>判对数从 384 张变为 394 张</title>
+                <rect x="0" width="44.00977995110024" height="14" y="2" fill="#1b76d2"/>
+                <path d="M0 0V18" stroke="black"/></svg><span>+2.44</span></div></td></tr><tr><td>圆号</td><td>394</td>
+                <td>92.39%</td><td>94.16%</td><td>
+                <div class="change"><svg viewBox="0 0 180 18" xmlns="http://www.w3.org/2000/svg">
+                <title>判对数从 364 张变为 371 张</title>
+                <rect x="0" width="31.979695431472084" height="14" y="2" fill="#1b76d2"/>
+                <path d="M0 0V18" stroke="black"/></svg><span>+1.78</span></div></td></tr><tr><td>降落伞</td><td>390</td>
+                <td>94.36%</td><td>95.38%</td><td>
+                <div class="change"><svg viewBox="0 0 180 18" xmlns="http://www.w3.org/2000/svg">
+                <title>判对数从 368 张变为 372 张</title>
+                <rect x="0" width="18.46153846153846" height="14" y="2" fill="#1b76d2"/>
+                <path d="M0 0V18" stroke="black"/></svg><span>+1.03</span></div></td></tr></tbody></table></div><figcaption>加油机共 419 张，判对数由 343 张变为 384 张。降落伞共 390 张，判对数由 368 张变为 372 张。</figcaption></figure><h2>排除跨分区相似候选，结果如何？</h2><figure><div class="scroller"><table class=""><thead><tr><th scope="col">数据集</th><th scope="col">剩余张数</th><th scope="col">DeepAvg</th><th scope="col">入选方案</th><th scope="col">差值（百分点）</th></tr>
+    </thead><tbody><tr><td>Food-101 六类</td><td>1,442</td><td>84.54%</td><td>91.12%</td><td>+6.59</td></tr><tr><td>Imagenette</td><td>3,506</td><td>90.33%</td><td>94.44%</td><td>+4.11</td></tr></tbody></table></div><figcaption>只对固定预测重新计分。上轮宽松标记曾参考外部模型的近邻，可能包含同类不同图。这些标记未参与本轮训练、选型或主表计分。</figcaption></figure></section></body></html>
