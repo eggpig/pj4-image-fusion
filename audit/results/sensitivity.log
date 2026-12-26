@@ -1,0 +1,30 @@
+food101 screened pairs Counter({('train', 'test'): 32, ('val', 'test'): 30, ('train', 'val'): 10})
+food101 train val raw 0
+food101 train test raw 0
+food101 val test raw 0
+food101 train val pixels 0
+food101 train test pixels 1
+food101 val test pixels 0
+food101 full 1500 D5_avg=1271 DeepAvg=1274 CourseAvg=1272 dino=1493 siglip=1489 Transfer=1492
+food101 minus_pixels 1499 D5_avg=1271 DeepAvg=1274 CourseAvg=1271 dino=1492 siglip=1488 Transfer=1491
+food101 minus_strong 1498 D5_avg=1270 DeepAvg=1273 CourseAvg=1270 dino=1491 siglip=1487 Transfer=1490
+food101 minus_geometry40 1497 D5_avg=1269 DeepAvg=1272 CourseAvg=1269 dino=1490 siglip=1486 Transfer=1489
+food101 minus_candidates 1442 D5_avg=1216 DeepAvg=1219 CourseAvg=1217 dino=1436 siglip=1432 Transfer=1435
+imagenette screened pairs Counter({('train', 'test'): 394, ('val', 'test'): 127, ('train', 'val'): 117})
+imagenette train val raw 0
+imagenette train test raw 0
+imagenette val test raw 0
+imagenette train val pixels 0
+imagenette train test pixels 0
+imagenette val test pixels 0
+imagenette full 3925 D5_avg=3562 DeepAvg=3563 CourseAvg=3562 dino=3917 siglip=3916 Transfer=3920
+imagenette minus_pixels 3925 D5_avg=3562 DeepAvg=3563 CourseAvg=3562 dino=3917 siglip=3916 Transfer=3920
+imagenette minus_strong 3925 D5_avg=3562 DeepAvg=3563 CourseAvg=3562 dino=3917 siglip=3916 Transfer=3920
+imagenette minus_geometry40 3901 D5_avg=3540 DeepAvg=3541 CourseAvg=3540 dino=3893 siglip=3892 Transfer=3896
+imagenette minus_candidates 3506 D5_avg=3165 DeepAvg=3167 CourseAvg=3167 dino=3499 siglip=3498 Transfer=3502
+imagenette fall11_match 2649 D5_avg=2384 DeepAvg=2381 CourseAvg=2376 dino=2642 siglip=2642 Transfer=2645
+imagenette fall11_stats_close 2646 D5_avg=2381 DeepAvg=2378 CourseAvg=2373 dino=2639 siglip=2639 Transfer=2642
+imagenette fall11_no_match 1276 D5_avg=1178 DeepAvg=1182 CourseAvg=1186 dino=1275 siglip=1274 Transfer=1275
+imagenette ilsvrc_train_only 1142 D5_avg=1051 DeepAvg=1054 CourseAvg=1058 dino=1141 siglip=1140 Transfer=1141
+imagenette ilsvrc_val 134 D5_avg=127 DeepAvg=128 CourseAvg=128 dino=134 siglip=134 Transfer=134
+imagenette ilsvrc_val_no_match_no_candidate 120 D5_avg=115 DeepAvg=116 CourseAvg=116 dino=120 siglip=120 Transfer=120

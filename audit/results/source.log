@@ -1,0 +1,7 @@
+food101 split matches source + legacy + extension 6000
+imagenette split matches source + legacy + extension 13394
+Caffe train and val checked against every course ID and independent val list
+Counter({('train', True, 0): 5767, ('test', True, 0): 2649, ('train', False, 0): 2414, ('test', False, 0): 1142, ('val', True, 0): 647, ('train', False, 1): 341, ('val', False, 0): 275, ('test', False, 1): 134, ('val', False, 1): 25})
+mean_rgb_abs_diff [1.20000e-03 7.20000e-02 3.29460e-01 7.37888e-01 7.26550e+00]
+aspect_ratio_rel_diff [0.       0.001562 0.001929 0.002582 0.369929]
+mean RGB within 2 and aspect within 1% 2646

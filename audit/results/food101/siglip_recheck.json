@@ -1,0 +1,8 @@
+{
+  "samples": 6000,
+  "different_after_shuffle": 48,
+  "different_with_same_shape": 0,
+  "min_cosine": 0.9999589323997498,
+  "max_abs_difference": 0.003173828125,
+  "different_replaying_original_batches": 0
+}

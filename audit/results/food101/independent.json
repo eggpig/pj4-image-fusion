@@ -1,0 +1,48 @@
+{
+  "validation_weights": [
+    2.8744419168565547,
+    5.587320231065849
+  ],
+  "predictions": {
+    "dino": {
+      "correct": 1493,
+      "total": 1500,
+      "changed_predictions": 0
+    },
+    "siglip": {
+      "correct": 1489,
+      "total": 1500,
+      "changed_predictions": 0
+    },
+    "MeanTransfer": {
+      "correct": 1492,
+      "total": 1500,
+      "changed_predictions": 0
+    },
+    "Transfer": {
+      "correct": 1492,
+      "total": 1500,
+      "changed_predictions": 0
+    }
+  },
+  "dino": {
+    "shuffled_accuracy": [
+      0.15466666666666667,
+      0.16933333333333334,
+      0.16066666666666668,
+      0.15666666666666668,
+      0.16466666666666666
+    ],
+    "nearest_correct": 1485
+  },
+  "siglip": {
+    "shuffled_accuracy": [
+      0.17066666666666666,
+      0.15933333333333333,
+      0.164,
+      0.15333333333333332,
+      0.16866666666666666
+    ],
+    "nearest_correct": 1484
+  }
+}

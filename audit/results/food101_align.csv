@@ -1,0 +1,5 @@
+﻿path,other,first,second,inliers,coverage,corr,detail
+images/waffles/899285.jpg,images/waffles/961486.jpg,train,test,364,1.0,1.0,1.0
+images/takoyaki/2820767.jpg,images/takoyaki/3136714.jpg,train,test,350,0.9147,0.99875,0.96181
+images/takoyaki/1570074.jpg,images/takoyaki/1657214.jpg,train,test,11,0.6753,0.69691,0.13568
+images/waffles/2940205.jpg,images/waffles/2940224.jpg,train,test,15,0.686,0.35703,0.04755
